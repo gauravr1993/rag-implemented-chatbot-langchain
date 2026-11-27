@@ -1,3 +1,8 @@
+# Purpose:
+
+Started with a basic RAG prototype, identified retrieval limitations through evaluation, built a document ingestion pipeline, introduced hybrid retrieval and reranking, added routing to prevent unnecessary retrieval for conversational queries, implemented source attribution and feedback, and then measured retrieval and generation quality independently.
+
+
 # 🌾 Agribot — Agricultural RAG Chatbot
 
 A production-grade Retrieval-Augmented Generation (RAG) chatbot built for farmers in Jharkhand, India. Agribot answers crop, pest, and agricultural queries grounded in district-level agricultural data using a hybrid retrieval pipeline.

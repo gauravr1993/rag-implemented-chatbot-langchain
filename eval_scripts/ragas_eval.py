@@ -8,7 +8,7 @@ from ragas.metrics import faithfulness, answer_relevancy, context_recall, contex
 from datasets import Dataset
 
 llm = ChatGroq(
-        model="llama-3.1-8b-instant",
+        model="openai/gpt-oss-120b",
         temperature=0.1,
         api_key=os.getenv("GROQ_API_KEY")
     )

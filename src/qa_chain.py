@@ -16,7 +16,7 @@ SESSION_TTL = 3600
 
 def get_llm():
     return ChatGroq(
-        model="llama-3.1-8b-instant",
+        model="openai/gpt-oss-120b",
         temperature=0.1,
         api_key=os.getenv("GROQ_API_KEY")
     )
