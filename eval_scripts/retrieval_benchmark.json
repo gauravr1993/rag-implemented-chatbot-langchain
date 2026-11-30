@@ -1,0 +1,180 @@
+[
+  {
+    "query": "What LST score was reported for Bokaro?",
+    "evidence": [
+      {
+        "report": "Bokaro.txt",
+        "section": "Summary",
+        "quote": "-0.911"
+      }
+    ]
+  },
+  {
+    "query": "What was Bokaro’s leaf area DPPD score?",
+    "evidence": [
+      {
+        "report": "Bokaro.txt",
+        "section": "Summary",
+        "quote": "-0.623"
+      }
+    ]
+  },
+  {
+    "query": "What trend in vegetation water content does Chatra report?",
+    "evidence": [
+      {
+        "report": "Chatra.txt",
+        "section": "Summary for Farmers in Jharkhand District",
+        "quote": "-0.5577"
+      }
+    ]
+  },
+  {
+    "query": "What NDVI score did Chatra record?",
+    "evidence": [
+      {
+        "report": "Chatra.txt",
+        "section": "Summary for Farmers in Jharkhand District",
+        "quote": "0.4821"
+      }
+    ]
+  },
+  {
+    "query": "What was Deoghar’s land surface temperature score?",
+    "evidence": [
+      {
+        "report": "Deoghar.txt",
+        "section": "Summary",
+        "quote": "-0.922"
+      }
+    ]
+  },
+  {
+    "query": "Which two air pollutants are increasing in Deoghar?",
+    "evidence": [
+      {
+        "report": "Deoghar.txt",
+        "section": "Summary",
+        "quote": "their slope scores"
+      }
+    ]
+  },
+  {
+    "query": "What is the recent temperature trend in Dhanbad?",
+    "evidence": [
+      {
+        "report": "Dhanbad.txt",
+        "section": "Summary",
+        "quote": "cooling trend"
+      }
+    ]
+  },
+  {
+    "query": "What does Dhanbad report about soil moisture?",
+    "evidence": [
+      {
+        "report": "Dhanbad.txt",
+        "section": "Summary",
+        "quote": "around average"
+      }
+    ]
+  },
+  {
+    "query": "What does the NDVI suggest about Dumka's vegetation?",
+    "evidence": [
+      {
+        "report": "Dumka.txt",
+        "section": "Summary for Farmers in {district}, Jharkhand",
+        "quote": "healthy vegetation cover"
+      }
+    ]
+  },
+  {
+    "query": "What was Garhwa’s LAI score?",
+    "evidence": [
+      {
+        "report": "Garhwa.txt",
+        "section": "Summary",
+        "quote": "-0.5428098259674023"
+      }
+    ]
+  },
+  {
+    "query": "What is Giridih's average soil moisture?",
+    "evidence": [
+      {
+        "report": "Giridih.txt",
+        "section": "Summary for {district}, Jharkhand",
+        "quote": "0.3583353315105779"
+      }
+    ]
+  },
+  {
+    "query": "How stable is water availability in Godda?",
+    "evidence": [
+      {
+        "report": "Godda.txt",
+        "section": "Climate Resilience Strategies",
+        "quote": "0.0066"
+      }
+    ]
+  },
+  {
+    "query": "Compare land surface temperature scores for Bokaro and Deoghar.",
+    "evidence": [
+      {
+        "report": "Bokaro.txt",
+        "section": "Summary",
+        "quote": "-0.911"
+      },
+      {
+        "report": "Deoghar.txt",
+        "section": "Summary",
+        "quote": "-0.922"
+      }
+    ]
+  },
+  {
+    "query": "Compare the reported NDVI scores for Chatra and Giridih.",
+    "evidence": [
+      {
+        "report": "Chatra.txt",
+        "section": "Summary for Farmers in Jharkhand District",
+        "quote": "0.4821"
+      },
+      {
+        "report": "Giridih.txt",
+        "section": "Summary for {district}, Jharkhand",
+        "quote": "0.7524826395288574"
+      }
+    ]
+  },
+  {
+    "query": "Across Jharkhand reports, what can a negative LAI score indicate?",
+    "evidence": [
+      {
+        "report": "Bokaro.txt",
+        "section": "Summary",
+        "quote": "reduction in green leaf density"
+      },
+      {
+        "report": "Chatra.txt",
+        "section": "Summary for Farmers in Jharkhand District",
+        "quote": "reduction in green leaf density"
+      },
+      {
+        "report": "Dhanbad.txt",
+        "section": "Summary",
+        "quote": "reduced vegetation density"
+      }
+    ]
+  },
+  {
+    "query": "What will Dhanbad's rainfall be at noon tomorrow?",
+    "evidence": []
+  },
+  {
+    "query": "What was the invoice number for Godda’s most recent seed purchase?",
+    "evidence": []
+  }
+]

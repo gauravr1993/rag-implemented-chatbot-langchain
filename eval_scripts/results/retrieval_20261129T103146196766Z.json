@@ -1,0 +1,2838 @@
+{
+  "summary": [
+    {
+      "mode": "BM25",
+      "hit_at_5": 0.2,
+      "mrr_at_5": 0.11666666666666667,
+      "p95_ms": 7.285207000677474
+    },
+    {
+      "mode": "FAISS",
+      "hit_at_5": 0.4666666666666667,
+      "mrr_at_5": 0.34444444444444444,
+      "p95_ms": 144.06365700051538
+    },
+    {
+      "mode": "Hybrid",
+      "hit_at_5": 0.5333333333333333,
+      "mrr_at_5": 0.29444444444444445,
+      "p95_ms": 216.09989799981122
+    },
+    {
+      "mode": "Hybrid + reranker",
+      "hit_at_5": 0.5333333333333333,
+      "mrr_at_5": 0.4166666666666667,
+      "p95_ms": 726.9678360007674
+    }
+  ],
+  "queries": [
+    {
+      "query": "What LST score was reported for Bokaro?",
+      "evidence": [
+        {
+          "report": "Bokaro.txt",
+          "section": "Summary",
+          "quote": "-0.911"
+        }
+      ],
+      "modes": {
+        "BM25": {
+          "ms": 3.4880479997809744,
+          "ranked": [
+            {
+              "report": "Godda.txt",
+              "section": null,
+              "text": "#### Climate Resilience Strategies:\n\n1. **Land Surface Temperature (LST):** The negative DPPD score (-0.836) suggests a decrease in LST which might indicate cooler temperatures that could affect the growth period of certain crops. Consider planting varieties that are tolerant to cooler climates or adjusting planting schedules to optimize for temperature changes.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Godda.txt",
+              "section": null,
+              "text": "#### Climate Resilience Strategies:\n\n1. **Land Surface Temperature (LST):** The negative DPPD score (-0.836) suggests a decrease in LST which might indicate cooler temperatures that could affect the growth period of certain crops. Consider planting varieties that are tolerant to cooler climates or adjusting planting schedules to optimize for temperature changes.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Godda.txt",
+              "section": null,
+              "text": "#### Climate Resilience Strategies:\n\n1. **Land Surface Temperature (LST):** The negative DPPD score (-0.836) suggests a decrease in LST which might indicate cooler temperatures that could affect the growth period of certain crops. Consider planting varieties that are tolerant to cooler climates or adjusting planting schedules to optimize for temperature changes.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Godda.txt",
+              "section": null,
+              "text": "#### Climate Resilience Strategies:\n\n1. **Land Surface Temperature (LST):** The negative DPPD score (-0.836) suggests a decrease in LST which might indicate cooler temperatures that could affect the growth period of certain crops. Consider planting varieties that are tolerant to cooler climates or adjusting planting schedules to optimize for temperature changes.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Godda.txt",
+              "section": null,
+              "text": "#### Climate Resilience Strategies:\n\n1. **Land Surface Temperature (LST):** The negative DPPD score (-0.836) suggests a decrease in LST which might indicate cooler temperatures that could affect the growth period of certain crops. Consider planting varieties that are tolerant to cooler climates or adjusting planting schedules to optimize for temperature changes.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "FAISS": {
+          "ms": 124.33825499829254,
+          "ranked": [
+            {
+              "report": "Bokaro.txt",
+              "section": "Summary",
+              "text": "District: Bokaro\nSection: Summary\n\n4. **Particulate Matter (PM2.5) and Nitrogen Dioxide (NO2):** Low PM2.5 levels are excellent as it relates to lower air pollution. However, the positive slope score of NO2 indicates an increase in NO2 levels which could be harmful to both human health and sensitive crops.\n5. **Soil Moisture:** A mean zonalstat score of 0.514 implies moderate soil moisture content favorable for most agricultural practices without risk of drought or excessive wetness.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Bokaro.txt",
+              "section": "Summary",
+              "text": "District: Bokaro\nSection: Summary\n\n3. **Normalized Difference Water Index (NDWI)** and **Normalized Difference Vegetation Index (NDVI):** NDWI has a moderate positive DPPD score of 0.547, indicating better water content in the vegetation, necessary for healthy plant growth. NDVI has a high positive DPPD score of 0.993, suggesting a robustness in vegetation health which can be favorable for agrarian activities.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Khunti.txt",
+              "section": null,
+              "text": "7. **Soil Moisture**: The mean soil moisture score is considerably high at 0.736, favourable for crop hydration but can vary depending on the seasonal dynamics.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "6. **Nitrogen Dioxide (NO2):** The slope score of 0.744 indicates a decrease in NO2 levels, which is positive as high NO2 can be harmful to both plants and humans.\n   \n7. **Soil Moisture:** The high average soil moisture mean of 0.975 suggests adequate water availability in the soil, beneficial for crop growth especially in the face of drought.\n   \n### Insights for Farmers:",
+              "evidence_ids": []
+            },
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "3. **Normalized Difference Water Index (NDWI)**: The perfect score of 1.0 showcases excellent water content in vegetation \u2014 a very positive sign for crop health and water management efficiency in the district.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "Hybrid": {
+          "ms": 131.9030990016472,
+          "ranked": [
+            {
+              "report": "Godda.txt",
+              "section": null,
+              "text": "#### Climate Resilience Strategies:\n\n1. **Land Surface Temperature (LST):** The negative DPPD score (-0.836) suggests a decrease in LST which might indicate cooler temperatures that could affect the growth period of certain crops. Consider planting varieties that are tolerant to cooler climates or adjusting planting schedules to optimize for temperature changes.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Bokaro.txt",
+              "section": "Summary",
+              "text": "District: Bokaro\nSection: Summary\n\n4. **Particulate Matter (PM2.5) and Nitrogen Dioxide (NO2):** Low PM2.5 levels are excellent as it relates to lower air pollution. However, the positive slope score of NO2 indicates an increase in NO2 levels which could be harmful to both human health and sensitive crops.\n5. **Soil Moisture:** A mean zonalstat score of 0.514 implies moderate soil moisture content favorable for most agricultural practices without risk of drought or excessive wetness.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Bokaro.txt",
+              "section": "Summary",
+              "text": "District: Bokaro\nSection: Summary\n\n3. **Normalized Difference Water Index (NDWI)** and **Normalized Difference Vegetation Index (NDVI):** NDWI has a moderate positive DPPD score of 0.547, indicating better water content in the vegetation, necessary for healthy plant growth. NDVI has a high positive DPPD score of 0.993, suggesting a robustness in vegetation health which can be favorable for agrarian activities.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Khunti.txt",
+              "section": null,
+              "text": "7. **Soil Moisture**: The mean soil moisture score is considerably high at 0.736, favourable for crop hydration but can vary depending on the seasonal dynamics.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "6. **Nitrogen Dioxide (NO2):** The slope score of 0.744 indicates a decrease in NO2 levels, which is positive as high NO2 can be harmful to both plants and humans.\n   \n7. **Soil Moisture:** The high average soil moisture mean of 0.975 suggests adequate water availability in the soil, beneficial for crop growth especially in the face of drought.\n   \n### Insights for Farmers:",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "Hybrid + reranker": {
+          "ms": 512.9508370027906,
+          "ranked": [
+            {
+              "report": "Bokaro.txt",
+              "section": "Summary",
+              "text": "District: Bokaro\nSection: Summary\n\n3. **Normalized Difference Water Index (NDWI)** and **Normalized Difference Vegetation Index (NDVI):** NDWI has a moderate positive DPPD score of 0.547, indicating better water content in the vegetation, necessary for healthy plant growth. NDVI has a high positive DPPD score of 0.993, suggesting a robustness in vegetation health which can be favorable for agrarian activities.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Bokaro.txt",
+              "section": "Summary",
+              "text": "District: Bokaro\nSection: Summary\n\n4. **Particulate Matter (PM2.5) and Nitrogen Dioxide (NO2):** Low PM2.5 levels are excellent as it relates to lower air pollution. However, the positive slope score of NO2 indicates an increase in NO2 levels which could be harmful to both human health and sensitive crops.\n5. **Soil Moisture:** A mean zonalstat score of 0.514 implies moderate soil moisture content favorable for most agricultural practices without risk of drought or excessive wetness.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Godda.txt",
+              "section": null,
+              "text": "#### Climate Resilience Strategies:\n\n1. **Land Surface Temperature (LST):** The negative DPPD score (-0.836) suggests a decrease in LST which might indicate cooler temperatures that could affect the growth period of certain crops. Consider planting varieties that are tolerant to cooler climates or adjusting planting schedules to optimize for temperature changes.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Khunti.txt",
+              "section": null,
+              "text": "7. **Soil Moisture**: The mean soil moisture score is considerably high at 0.736, favourable for crop hydration but can vary depending on the seasonal dynamics.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "6. **Nitrogen Dioxide (NO2):** The slope score of 0.744 indicates a decrease in NO2 levels, which is positive as high NO2 can be harmful to both plants and humans.\n   \n7. **Soil Moisture:** The high average soil moisture mean of 0.975 suggests adequate water availability in the soil, beneficial for crop growth especially in the face of drought.\n   \n### Insights for Farmers:",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        }
+      }
+    },
+    {
+      "query": "What was Bokaro\u2019s leaf area DPPD score?",
+      "evidence": [
+        {
+          "report": "Bokaro.txt",
+          "section": "Summary",
+          "quote": "-0.623"
+        }
+      ],
+      "modes": {
+        "BM25": {
+          "ms": 6.004752000080771,
+          "ranked": [
+            {
+              "report": "Deoghar.txt",
+              "section": null,
+              "text": "2. **Mulching & Cover Crops**: To improve soil moisture stability and combat the reduction in leaf area index, mulching and cover crops can reduce soil moisture loss and increase green leaf production.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Deoghar.txt",
+              "section": null,
+              "text": "2. **Mulching & Cover Crops**: To improve soil moisture stability and combat the reduction in leaf area index, mulching and cover crops can reduce soil moisture loss and increase green leaf production.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Deoghar.txt",
+              "section": null,
+              "text": "2. **Mulching & Cover Crops**: To improve soil moisture stability and combat the reduction in leaf area index, mulching and cover crops can reduce soil moisture loss and increase green leaf production.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Deoghar.txt",
+              "section": null,
+              "text": "2. **Mulching & Cover Crops**: To improve soil moisture stability and combat the reduction in leaf area index, mulching and cover crops can reduce soil moisture loss and increase green leaf production.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Deoghar.txt",
+              "section": null,
+              "text": "2. **Mulching & Cover Crops**: To improve soil moisture stability and combat the reduction in leaf area index, mulching and cover crops can reduce soil moisture loss and increase green leaf production.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "FAISS": {
+          "ms": 137.22985999993398,
+          "ranked": [
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "4. **Normalized Difference Vegetation Index (NDVI):** Reaching a DPPD score of 1.0, this implies strong vegetation health and growth, signifying good crop productivity potential in the district.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Bokaro.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** The negative DPPD score of -0.623 indicates a reduction in green leaf density, possibly due to vegetation stress or seasonal changes which could impact crop yields.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Bokaro.txt",
+              "section": "Summary",
+              "text": "District: Bokaro\nSection: Summary\n\n3. **Normalized Difference Water Index (NDWI)** and **Normalized Difference Vegetation Index (NDVI):** NDWI has a moderate positive DPPD score of 0.547, indicating better water content in the vegetation, necessary for healthy plant growth. NDVI has a high positive DPPD score of 0.993, suggesting a robustness in vegetation health which can be favorable for agrarian activities.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index:** The negative DPPD score of -0.403 suggests a decline in green leaf cover. This trend could imply less vegetation growth, affecting crop yields and biodiversity.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "4. **Normalized Difference Vegetation Index (NDVI):** Reaching a DPPD score of 1.0, this implies strong vegetation health and growth, signifying good crop productivity potential in the district.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 1,
+          "rr": 0.5,
+          "matched_evidence_ids": [
+            0
+          ]
+        },
+        "Hybrid": {
+          "ms": 140.89475500077242,
+          "ranked": [
+            {
+              "report": "Deoghar.txt",
+              "section": null,
+              "text": "2. **Mulching & Cover Crops**: To improve soil moisture stability and combat the reduction in leaf area index, mulching and cover crops can reduce soil moisture loss and increase green leaf production.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "4. **Normalized Difference Vegetation Index (NDVI):** Reaching a DPPD score of 1.0, this implies strong vegetation health and growth, signifying good crop productivity potential in the district.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Bokaro.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** The negative DPPD score of -0.623 indicates a reduction in green leaf density, possibly due to vegetation stress or seasonal changes which could impact crop yields.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Bokaro.txt",
+              "section": "Summary",
+              "text": "District: Bokaro\nSection: Summary\n\n3. **Normalized Difference Water Index (NDWI)** and **Normalized Difference Vegetation Index (NDVI):** NDWI has a moderate positive DPPD score of 0.547, indicating better water content in the vegetation, necessary for healthy plant growth. NDVI has a high positive DPPD score of 0.993, suggesting a robustness in vegetation health which can be favorable for agrarian activities.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index:** The negative DPPD score of -0.403 suggests a decline in green leaf cover. This trend could imply less vegetation growth, affecting crop yields and biodiversity.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 1,
+          "rr": 0.3333333333333333,
+          "matched_evidence_ids": [
+            0
+          ]
+        },
+        "Hybrid + reranker": {
+          "ms": 417.08711000137555,
+          "ranked": [
+            {
+              "report": "Bokaro.txt",
+              "section": "Summary",
+              "text": "District: Bokaro\nSection: Summary\n\n3. **Normalized Difference Water Index (NDWI)** and **Normalized Difference Vegetation Index (NDVI):** NDWI has a moderate positive DPPD score of 0.547, indicating better water content in the vegetation, necessary for healthy plant growth. NDVI has a high positive DPPD score of 0.993, suggesting a robustness in vegetation health which can be favorable for agrarian activities.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Bokaro.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** The negative DPPD score of -0.623 indicates a reduction in green leaf density, possibly due to vegetation stress or seasonal changes which could impact crop yields.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index:** The negative DPPD score of -0.403 suggests a decline in green leaf cover. This trend could imply less vegetation growth, affecting crop yields and biodiversity.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "4. **Normalized Difference Vegetation Index (NDVI):** Reaching a DPPD score of 1.0, this implies strong vegetation health and growth, signifying good crop productivity potential in the district.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Deoghar.txt",
+              "section": null,
+              "text": "2. **Mulching & Cover Crops**: To improve soil moisture stability and combat the reduction in leaf area index, mulching and cover crops can reduce soil moisture loss and increase green leaf production.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 1,
+          "rr": 0.5,
+          "matched_evidence_ids": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "query": "What trend in vegetation water content does Chatra report?",
+      "evidence": [
+        {
+          "report": "Chatra.txt",
+          "section": "Summary for Farmers in Jharkhand District",
+          "quote": "-0.5577"
+        }
+      ],
+      "modes": {
+        "BM25": {
+          "ms": 5.437902998892241,
+          "ranked": [
+            {
+              "report": "Khunti.txt",
+              "section": null,
+              "text": "3. **Normalized Difference Water Index (NDWI)**: Showing a positive trend with a DPPD score of 0.857, pointing towards better water content in vegetation and soil.\n4. **Normalized Difference Vegetation Index (NDVI)**: A positive DPPD score of 0.438 indicating modest improvements in vegetation health and coverage.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Khunti.txt",
+              "section": null,
+              "text": "3. **Normalized Difference Water Index (NDWI)**: Showing a positive trend with a DPPD score of 0.857, pointing towards better water content in vegetation and soil.\n4. **Normalized Difference Vegetation Index (NDVI)**: A positive DPPD score of 0.438 indicating modest improvements in vegetation health and coverage.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Khunti.txt",
+              "section": null,
+              "text": "3. **Normalized Difference Water Index (NDWI)**: Showing a positive trend with a DPPD score of 0.857, pointing towards better water content in vegetation and soil.\n4. **Normalized Difference Vegetation Index (NDVI)**: A positive DPPD score of 0.438 indicating modest improvements in vegetation health and coverage.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Khunti.txt",
+              "section": null,
+              "text": "3. **Normalized Difference Water Index (NDWI)**: Showing a positive trend with a DPPD score of 0.857, pointing towards better water content in vegetation and soil.\n4. **Normalized Difference Vegetation Index (NDVI)**: A positive DPPD score of 0.438 indicating modest improvements in vegetation health and coverage.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Khunti.txt",
+              "section": null,
+              "text": "3. **Normalized Difference Water Index (NDWI)**: Showing a positive trend with a DPPD score of 0.857, pointing towards better water content in vegetation and soil.\n4. **Normalized Difference Vegetation Index (NDVI)**: A positive DPPD score of 0.438 indicating modest improvements in vegetation health and coverage.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "FAISS": {
+          "ms": 126.67351699928986,
+          "ranked": [
+            {
+              "report": "Kodarma.txt",
+              "section": null,
+              "text": "**Water Index and Vegetation:**",
+              "evidence_ids": []
+            },
+            {
+              "report": "Pashchimi Singhbhum.txt",
+              "section": null,
+              "text": "- Conversely, positive trends in **Normalized Difference Water Index (NDWI)** and **Normalized Difference Vegetation Index (NDVI)** indicate better water content in vegetation and overall healthier vegetation compared to previous data points.\n- Average **Soil Moisture** levels are optimal, with a mean value of 1.0, ideal for agricultural activities.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Deoghar.txt",
+              "section": null,
+              "text": "- Improved scores in the Normalized Difference Water Index (NDWI, score: 0.106) and the Normalized Difference Vegetation Index (NDVI, score: 0.832) suggest better water content in vegetation and healthier plants, respectively, despite other declining factors.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Kodarma.txt",
+              "section": null,
+              "text": "**Water Index and Vegetation:**",
+              "evidence_ids": []
+            },
+            {
+              "report": "Kodarma.txt",
+              "section": null,
+              "text": "**Water Index and Vegetation:**",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "Hybrid": {
+          "ms": 130.79748099880817,
+          "ranked": [
+            {
+              "report": "Kodarma.txt",
+              "section": null,
+              "text": "**Water Index and Vegetation:**",
+              "evidence_ids": []
+            },
+            {
+              "report": "Khunti.txt",
+              "section": null,
+              "text": "3. **Normalized Difference Water Index (NDWI)**: Showing a positive trend with a DPPD score of 0.857, pointing towards better water content in vegetation and soil.\n4. **Normalized Difference Vegetation Index (NDVI)**: A positive DPPD score of 0.438 indicating modest improvements in vegetation health and coverage.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Pashchimi Singhbhum.txt",
+              "section": null,
+              "text": "- Conversely, positive trends in **Normalized Difference Water Index (NDWI)** and **Normalized Difference Vegetation Index (NDVI)** indicate better water content in vegetation and overall healthier vegetation compared to previous data points.\n- Average **Soil Moisture** levels are optimal, with a mean value of 1.0, ideal for agricultural activities.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Deoghar.txt",
+              "section": null,
+              "text": "- Improved scores in the Normalized Difference Water Index (NDWI, score: 0.106) and the Normalized Difference Vegetation Index (NDVI, score: 0.832) suggest better water content in vegetation and healthier plants, respectively, despite other declining factors.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "Hybrid + reranker": {
+          "ms": 298.53363699839974,
+          "ranked": [
+            {
+              "report": "Khunti.txt",
+              "section": null,
+              "text": "3. **Normalized Difference Water Index (NDWI)**: Showing a positive trend with a DPPD score of 0.857, pointing towards better water content in vegetation and soil.\n4. **Normalized Difference Vegetation Index (NDVI)**: A positive DPPD score of 0.438 indicating modest improvements in vegetation health and coverage.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Pashchimi Singhbhum.txt",
+              "section": null,
+              "text": "- Conversely, positive trends in **Normalized Difference Water Index (NDWI)** and **Normalized Difference Vegetation Index (NDVI)** indicate better water content in vegetation and overall healthier vegetation compared to previous data points.\n- Average **Soil Moisture** levels are optimal, with a mean value of 1.0, ideal for agricultural activities.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Deoghar.txt",
+              "section": null,
+              "text": "- Improved scores in the Normalized Difference Water Index (NDWI, score: 0.106) and the Normalized Difference Vegetation Index (NDVI, score: 0.832) suggest better water content in vegetation and healthier plants, respectively, despite other declining factors.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Kodarma.txt",
+              "section": null,
+              "text": "**Water Index and Vegetation:**",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        }
+      }
+    },
+    {
+      "query": "What NDVI score did Chatra record?",
+      "evidence": [
+        {
+          "report": "Chatra.txt",
+          "section": "Summary for Farmers in Jharkhand District",
+          "quote": "0.4821"
+        }
+      ],
+      "modes": {
+        "BM25": {
+          "ms": 3.94352799958142,
+          "ranked": [
+            {
+              "report": "Chatra.txt",
+              "section": "Insight for Climate Resilient Farming",
+              "text": "District: Chatra\nSection: Insight for Climate Resilient Farming\n\nImplementing these practices can help stabilize production, enhance sustainability, and move towards a more climate-resilient agricultural model in Jharkhand.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Chatra.txt",
+              "section": "Insight for Climate Resilient Farming",
+              "text": "District: Chatra\nSection: Insight for Climate Resilient Farming\n\n3. **Crop Monitoring and Soil Improvements:** Use the positive NDVI as an indicator for plant health monitoring. Introduce organic matter and soil amendments to enhance water retention and counter the negative impacts on the Leaf Area Index.\n4. **Air Quality Management:** Address rising pollution by integrating barriers (such as tree lines) and exploring less pollution-sensitive crop varieties or timing agricultural practices to avoid peak pollution times.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Chatra.txt",
+              "section": "Summary for Farmers in Jharkhand District",
+              "text": "District: Chatra\nSection: Summary for Farmers in Jharkhand District\n\nBased on the current district climate data from Jharkhand, several key environmental factors impact your farming activities:\n- **Land Surface Temperature (LST):** A DPPD score of -1.0 indicates a decreasing trend in temperature. Cooler temperatures might affect crop growth, especially for heat-loving crops.\n- **Leaf Area Index (LAI):** The negative DPPD score of -0.695 suggests a reduction in green leaf density. This can influence photosynthesis rates and crop yields.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Chatra.txt",
+              "section": "Summary for Farmers in Jharkhand District",
+              "text": "District: Chatra\nSection: Summary for Farmers in Jharkhand District\n\n- **Normalized Difference Water Index (NDWI):** The score of -0.5577 points to decreasing water content in the vegetation cover. This could hint at insufficient soil moisture or drought conditions.\n- **Normalized Difference Vegetation Index (NDVI):** A positive score of 0.4821 signals healthy vegetation and effective photosynthesis, although contrasted by other declining indexes.\n- **Particulate Matter (PM2.5) & Nitrogen Dioxide (NO2):** Increasing air pollutants (positive index score for NO2) may affect plant health and require measures to minimize crop exposure.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Chatra.txt",
+              "section": "Insight for Climate Resilient Farming",
+              "text": "District: Chatra\nSection: Insight for Climate Resilient Farming\n\n1. **Adaptation to Cooling Temperatures:** Consider crops that are more resilient to cooler climates or use strategies like thermal agrotextiles to maintain optimal growth temperatures.\n2. **Water Management:** Given the negative trends in NDWI, improving irrigation efficiency and water conservation practices is crucial. Consider drip irrigation or scheduling irrigation in response to real soil moisture data.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 1,
+          "rr": 0.25,
+          "matched_evidence_ids": [
+            0
+          ]
+        },
+        "FAISS": {
+          "ms": 126.36395200024708,
+          "ranked": [
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "4. **Normalized Difference Vegetation Index (NDVI):** Reaching a DPPD score of 1.0, this implies strong vegetation health and growth, signifying good crop productivity potential in the district.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "4. **Normalized Difference Vegetation Index (NDVI)**: A score of 0.5870339377582242 is moderately positive, suggesting that while the vegetation is generally healthy, there might be areas or times of the year where this is not the case.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Chatra.txt",
+              "section": null,
+              "text": "- **Normalized Difference Water Index (NDWI):** The score of -0.5577 points to decreasing water content in the vegetation cover. This could hint at insufficient soil moisture or drought conditions.\n- **Normalized Difference Vegetation Index (NDVI):** A positive score of 0.4821 signals healthy vegetation and effective photosynthesis, although contrasted by other declining indexes.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "4. **Normalized Difference Vegetation Index (NDVI):** Reaching a DPPD score of 1.0, this implies strong vegetation health and growth, signifying good crop productivity potential in the district.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "4. **Normalized Difference Vegetation Index (NDVI):** Reaching a DPPD score of 1.0, this implies strong vegetation health and growth, signifying good crop productivity potential in the district.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 1,
+          "rr": 0.3333333333333333,
+          "matched_evidence_ids": [
+            0
+          ]
+        },
+        "Hybrid": {
+          "ms": 127.60904000060691,
+          "ranked": [
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "4. **Normalized Difference Vegetation Index (NDVI):** Reaching a DPPD score of 1.0, this implies strong vegetation health and growth, signifying good crop productivity potential in the district.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "4. **Normalized Difference Vegetation Index (NDVI)**: A score of 0.5870339377582242 is moderately positive, suggesting that while the vegetation is generally healthy, there might be areas or times of the year where this is not the case.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Chatra.txt",
+              "section": null,
+              "text": "- **Normalized Difference Water Index (NDWI):** The score of -0.5577 points to decreasing water content in the vegetation cover. This could hint at insufficient soil moisture or drought conditions.\n- **Normalized Difference Vegetation Index (NDVI):** A positive score of 0.4821 signals healthy vegetation and effective photosynthesis, although contrasted by other declining indexes.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Chatra.txt",
+              "section": "Insight for Climate Resilient Farming",
+              "text": "District: Chatra\nSection: Insight for Climate Resilient Farming\n\nImplementing these practices can help stabilize production, enhance sustainability, and move towards a more climate-resilient agricultural model in Jharkhand.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Chatra.txt",
+              "section": "Insight for Climate Resilient Farming",
+              "text": "District: Chatra\nSection: Insight for Climate Resilient Farming\n\n3. **Crop Monitoring and Soil Improvements:** Use the positive NDVI as an indicator for plant health monitoring. Introduce organic matter and soil amendments to enhance water retention and counter the negative impacts on the Leaf Area Index.\n4. **Air Quality Management:** Address rising pollution by integrating barriers (such as tree lines) and exploring less pollution-sensitive crop varieties or timing agricultural practices to avoid peak pollution times.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 1,
+          "rr": 0.3333333333333333,
+          "matched_evidence_ids": [
+            0
+          ]
+        },
+        "Hybrid + reranker": {
+          "ms": 726.9678360007674,
+          "ranked": [
+            {
+              "report": "Chatra.txt",
+              "section": "Summary for Farmers in Jharkhand District",
+              "text": "District: Chatra\nSection: Summary for Farmers in Jharkhand District\n\n- **Normalized Difference Water Index (NDWI):** The score of -0.5577 points to decreasing water content in the vegetation cover. This could hint at insufficient soil moisture or drought conditions.\n- **Normalized Difference Vegetation Index (NDVI):** A positive score of 0.4821 signals healthy vegetation and effective photosynthesis, although contrasted by other declining indexes.\n- **Particulate Matter (PM2.5) & Nitrogen Dioxide (NO2):** Increasing air pollutants (positive index score for NO2) may affect plant health and require measures to minimize crop exposure.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "4. **Normalized Difference Vegetation Index (NDVI)**: A score of 0.5870339377582242 is moderately positive, suggesting that while the vegetation is generally healthy, there might be areas or times of the year where this is not the case.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Chatra.txt",
+              "section": null,
+              "text": "- **Normalized Difference Water Index (NDWI):** The score of -0.5577 points to decreasing water content in the vegetation cover. This could hint at insufficient soil moisture or drought conditions.\n- **Normalized Difference Vegetation Index (NDVI):** A positive score of 0.4821 signals healthy vegetation and effective photosynthesis, although contrasted by other declining indexes.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Chatra.txt",
+              "section": "Insight for Climate Resilient Farming",
+              "text": "District: Chatra\nSection: Insight for Climate Resilient Farming\n\n3. **Crop Monitoring and Soil Improvements:** Use the positive NDVI as an indicator for plant health monitoring. Introduce organic matter and soil amendments to enhance water retention and counter the negative impacts on the Leaf Area Index.\n4. **Air Quality Management:** Address rising pollution by integrating barriers (such as tree lines) and exploring less pollution-sensitive crop varieties or timing agricultural practices to avoid peak pollution times.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "4. **Normalized Difference Vegetation Index (NDVI):** Reaching a DPPD score of 1.0, this implies strong vegetation health and growth, signifying good crop productivity potential in the district.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 1,
+          "rr": 1.0,
+          "matched_evidence_ids": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "query": "What was Deoghar\u2019s land surface temperature score?",
+      "evidence": [
+        {
+          "report": "Deoghar.txt",
+          "section": "Summary",
+          "quote": "-0.922"
+        }
+      ],
+      "modes": {
+        "BM25": {
+          "ms": 3.708788999574608,
+          "ranked": [
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "#### Climate Resilience Analysis:\n1. **Land Surface Temperature (LST):** Shows a negative trend with a DPPD score of -0.699, indicating that the average land surface temperature has decreased. This could be beneficial in mitigating heat stress on crops but may also signal a shift in seasonal temperature patterns.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "#### Climate Resilience Analysis:\n1. **Land Surface Temperature (LST):** Shows a negative trend with a DPPD score of -0.699, indicating that the average land surface temperature has decreased. This could be beneficial in mitigating heat stress on crops but may also signal a shift in seasonal temperature patterns.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "#### Climate Resilience Analysis:\n1. **Land Surface Temperature (LST):** Shows a negative trend with a DPPD score of -0.699, indicating that the average land surface temperature has decreased. This could be beneficial in mitigating heat stress on crops but may also signal a shift in seasonal temperature patterns.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "#### Climate Resilience Analysis:\n1. **Land Surface Temperature (LST):** Shows a negative trend with a DPPD score of -0.699, indicating that the average land surface temperature has decreased. This could be beneficial in mitigating heat stress on crops but may also signal a shift in seasonal temperature patterns.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "#### Climate Resilience Analysis:\n1. **Land Surface Temperature (LST):** Shows a negative trend with a DPPD score of -0.699, indicating that the average land surface temperature has decreased. This could be beneficial in mitigating heat stress on crops but may also signal a shift in seasonal temperature patterns.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "FAISS": {
+          "ms": 128.07100900135993,
+          "ranked": [
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "1. **Land Surface Temperature (LST)**: The DPPD score of -0.8887774397951907 indicates that there is a significant decline in temperatures over the period studied. This could be advantageous for certain crops sensitive to heat but may also suggest risks like frost or unexpected cold spells.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Deoghar.txt",
+              "section": "Summary",
+              "text": "District: Deoghar\nSection: Summary\n\n- Improved scores in the Normalized Difference Water Index (NDWI, score: 0.106) and the Normalized Difference Vegetation Index (NDVI, score: 0.832) suggest better water content in vegetation and healthier plants, respectively, despite other declining factors.\n- Levels of particulate matter (PM2.5) and nitrogen dioxide (NO2) are increasing, as indicated by their slope scores, which may impact air quality and public health.\n- Soil moisture shows a mean value of 0.51 indicating moderate levels, which could support agricultural activity but might require careful management during drier periods.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "1. **Land Surface Temperature (LST)**: The DPPD score of -0.8887774397951907 indicates that there is a significant decline in temperatures over the period studied. This could be advantageous for certain crops sensitive to heat but may also suggest risks like frost or unexpected cold spells.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "1. **Land Surface Temperature (LST)**: The DPPD score of -0.8887774397951907 indicates that there is a significant decline in temperatures over the period studied. This could be advantageous for certain crops sensitive to heat but may also suggest risks like frost or unexpected cold spells.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "1. **Land Surface Temperature (LST)**: The DPPD score of -0.8887774397951907 indicates that there is a significant decline in temperatures over the period studied. This could be advantageous for certain crops sensitive to heat but may also suggest risks like frost or unexpected cold spells.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "Hybrid": {
+          "ms": 142.15481099927274,
+          "ranked": [
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "1. **Land Surface Temperature (LST)**: The DPPD score of -0.8887774397951907 indicates that there is a significant decline in temperatures over the period studied. This could be advantageous for certain crops sensitive to heat but may also suggest risks like frost or unexpected cold spells.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "#### Climate Resilience Analysis:\n1. **Land Surface Temperature (LST):** Shows a negative trend with a DPPD score of -0.699, indicating that the average land surface temperature has decreased. This could be beneficial in mitigating heat stress on crops but may also signal a shift in seasonal temperature patterns.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Deoghar.txt",
+              "section": "Summary",
+              "text": "District: Deoghar\nSection: Summary\n\n- Improved scores in the Normalized Difference Water Index (NDWI, score: 0.106) and the Normalized Difference Vegetation Index (NDVI, score: 0.832) suggest better water content in vegetation and healthier plants, respectively, despite other declining factors.\n- Levels of particulate matter (PM2.5) and nitrogen dioxide (NO2) are increasing, as indicated by their slope scores, which may impact air quality and public health.\n- Soil moisture shows a mean value of 0.51 indicating moderate levels, which could support agricultural activity but might require careful management during drier periods.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "Hybrid + reranker": {
+          "ms": 353.58462699878146,
+          "ranked": [
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "1. **Land Surface Temperature (LST)**: The DPPD score of -0.8887774397951907 indicates that there is a significant decline in temperatures over the period studied. This could be advantageous for certain crops sensitive to heat but may also suggest risks like frost or unexpected cold spells.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Deoghar.txt",
+              "section": "Summary",
+              "text": "District: Deoghar\nSection: Summary\n\n- Improved scores in the Normalized Difference Water Index (NDWI, score: 0.106) and the Normalized Difference Vegetation Index (NDVI, score: 0.832) suggest better water content in vegetation and healthier plants, respectively, despite other declining factors.\n- Levels of particulate matter (PM2.5) and nitrogen dioxide (NO2) are increasing, as indicated by their slope scores, which may impact air quality and public health.\n- Soil moisture shows a mean value of 0.51 indicating moderate levels, which could support agricultural activity but might require careful management during drier periods.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "#### Climate Resilience Analysis:\n1. **Land Surface Temperature (LST):** Shows a negative trend with a DPPD score of -0.699, indicating that the average land surface temperature has decreased. This could be beneficial in mitigating heat stress on crops but may also signal a shift in seasonal temperature patterns.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        }
+      }
+    },
+    {
+      "query": "Which two air pollutants are increasing in Deoghar?",
+      "evidence": [
+        {
+          "report": "Deoghar.txt",
+          "section": "Summary",
+          "quote": "their slope scores"
+        }
+      ],
+      "modes": {
+        "BM25": {
+          "ms": 4.774284998347866,
+          "ranked": [
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "5. **Particulate Matter (PM2.5)** and **Nitrogen Dioxide (NO2)**: Both pollutants are present in the atmosphere, with NO2 showing an increase as indicated by the Slope Score. These pollutants can affect crop health and need monitoring.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "5. **Particulate Matter (PM2.5)** and **Nitrogen Dioxide (NO2)**: Both pollutants are present in the atmosphere, with NO2 showing an increase as indicated by the Slope Score. These pollutants can affect crop health and need monitoring.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "5. **Particulate Matter (PM2.5)** and **Nitrogen Dioxide (NO2)**: Both pollutants are present in the atmosphere, with NO2 showing an increase as indicated by the Slope Score. These pollutants can affect crop health and need monitoring.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "5. **Particulate Matter (PM2.5)** and **Nitrogen Dioxide (NO2)**: Both pollutants are present in the atmosphere, with NO2 showing an increase as indicated by the Slope Score. These pollutants can affect crop health and need monitoring.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "5. **Particulate Matter (PM2.5)** and **Nitrogen Dioxide (NO2)**: Both pollutants are present in the atmosphere, with NO2 showing an increase as indicated by the Slope Score. These pollutants can affect crop health and need monitoring.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "FAISS": {
+          "ms": 129.61334499959776,
+          "ranked": [
+            {
+              "report": "Dhanbad.txt",
+              "section": null,
+              "text": "which might be linked to industrial activities or vehicular emissions affecting air quality.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Pashchimi Singhbhum.txt",
+              "section": null,
+              "text": "- **Particulate Matter (PM2.5)** and **Nitrogen Dioxide (NO2)** levels are relatively low but show increasing trends, which could be a concern if they continue to rise.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Dhanbad.txt",
+              "section": null,
+              "text": "which might be linked to industrial activities or vehicular emissions affecting air quality.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Dhanbad.txt",
+              "section": null,
+              "text": "which might be linked to industrial activities or vehicular emissions affecting air quality.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Dhanbad.txt",
+              "section": null,
+              "text": "which might be linked to industrial activities or vehicular emissions affecting air quality.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "Hybrid": {
+          "ms": 133.50848499976564,
+          "ranked": [
+            {
+              "report": "Dhanbad.txt",
+              "section": null,
+              "text": "which might be linked to industrial activities or vehicular emissions affecting air quality.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "5. **Particulate Matter (PM2.5)** and **Nitrogen Dioxide (NO2)**: Both pollutants are present in the atmosphere, with NO2 showing an increase as indicated by the Slope Score. These pollutants can affect crop health and need monitoring.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Pashchimi Singhbhum.txt",
+              "section": null,
+              "text": "- **Particulate Matter (PM2.5)** and **Nitrogen Dioxide (NO2)** levels are relatively low but show increasing trends, which could be a concern if they continue to rise.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "Hybrid + reranker": {
+          "ms": 240.12999799924728,
+          "ranked": [
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "5. **Particulate Matter (PM2.5)** and **Nitrogen Dioxide (NO2)**: Both pollutants are present in the atmosphere, with NO2 showing an increase as indicated by the Slope Score. These pollutants can affect crop health and need monitoring.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Pashchimi Singhbhum.txt",
+              "section": null,
+              "text": "- **Particulate Matter (PM2.5)** and **Nitrogen Dioxide (NO2)** levels are relatively low but show increasing trends, which could be a concern if they continue to rise.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Dhanbad.txt",
+              "section": null,
+              "text": "which might be linked to industrial activities or vehicular emissions affecting air quality.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        }
+      }
+    },
+    {
+      "query": "What is the recent temperature trend in Dhanbad?",
+      "evidence": [
+        {
+          "report": "Dhanbad.txt",
+          "section": "Summary",
+          "quote": "cooling trend"
+        }
+      ],
+      "modes": {
+        "BM25": {
+          "ms": 7.285207000677474,
+          "ranked": [
+            {
+              "report": "Dumka.txt",
+              "section": null,
+              "text": "**Summary for Farmers in {district}, Jharkhand:**\n\nThe Climate Resilient Agriculture analysis for {district}, Jharkhand suggests a few critical concerns and strengths based on the recent district climate data:",
+              "evidence_ids": []
+            },
+            {
+              "report": "Dumka.txt",
+              "section": null,
+              "text": "**Summary for Farmers in {district}, Jharkhand:**\n\nThe Climate Resilient Agriculture analysis for {district}, Jharkhand suggests a few critical concerns and strengths based on the recent district climate data:",
+              "evidence_ids": []
+            },
+            {
+              "report": "Dumka.txt",
+              "section": null,
+              "text": "**Summary for Farmers in {district}, Jharkhand:**\n\nThe Climate Resilient Agriculture analysis for {district}, Jharkhand suggests a few critical concerns and strengths based on the recent district climate data:",
+              "evidence_ids": []
+            },
+            {
+              "report": "Dumka.txt",
+              "section": null,
+              "text": "**Summary for Farmers in {district}, Jharkhand:**\n\nThe Climate Resilient Agriculture analysis for {district}, Jharkhand suggests a few critical concerns and strengths based on the recent district climate data:",
+              "evidence_ids": []
+            },
+            {
+              "report": "Dumka.txt",
+              "section": null,
+              "text": "**Summary for Farmers in {district}, Jharkhand:**\n\nThe Climate Resilient Agriculture analysis for {district}, Jharkhand suggests a few critical concerns and strengths based on the recent district climate data:",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "FAISS": {
+          "ms": 121.84961100138025,
+          "ranked": [
+            {
+              "report": "Dhanbad.txt",
+              "section": "Summary",
+              "text": "District: Dhanbad\nSection: Summary\n\nParticulate Matter (PM2.5) is moderately elevated, with a Slope Score suggesting increasing levels, which might affect air quality and thus crop health. Soil moisture levels are around average, which could be supportive for agriculture if managed well. Nitrogen dioxide levels are increasing, as indicated by the maximum slope score, which might be linked to industrial activities or vehicular emissions affecting air quality.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Giridih.txt",
+              "section": "Summary for Giridih, Jharkhand",
+              "text": "District: Giridih\nSection: Summary for Giridih, Jharkhand\n\n**Temperature and Vegetation:** The district is experiencing a significant decline in land surface temperature (LST) with a DPPD score of -0.9347648977208015, indicating a cooling trend. However, vegetation, reflected by the Leaf Area Index (LAI) with a DPPD score of -0.453888423217224, is similarly showing a decrement, suggesting a possible stress on plant growth despite cooler temperatures.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": "Climate Resilience Analysis",
+              "text": "District: Purbi Singhbhum\nSection: Climate Resilience Analysis\n\n1. **Land Surface Temperature (LST):** Shows a negative trend with a DPPD score of -0.699, indicating that the average land surface temperature has decreased. This could be beneficial in mitigating heat stress on crops but may also signal a shift in seasonal temperature patterns.\n2. **Leaf Area Index:** The negative DPPD score of -0.403 suggests a decline in green leaf cover. This trend could imply less vegetation growth, affecting crop yields and biodiversity.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Kodarma.txt",
+              "section": "Temperature and Plant Growth",
+              "text": "District: Kodarma\nSection: Temperature and Plant Growth\n\nThe district is experiencing a negative trend in Land Surface Temperature (LST) as evident from the DPPD score of -0.905. This could indicate cooler temperatures that might impact growing seasons and crop types suited for cultivation. The decrease in the Leaf Area Index (LAI) with a DPPD score of -0.414 suggests reduced green leaf coverage, which could be affecting photosynthesis and overall crop health.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Ranchi.txt",
+              "section": "Summary for Jharkhand District",
+              "text": "District: Ranchi\nSection: Summary for Jharkhand District\n\nFrom the provided climate data, key points that stand out for the district in Jharkhand are the land surface temperature and leaf area index, both showing declining trends as indicated by their negative DPPD (Deviation from Predicted Percentage Difference) scores. The Normalized Difference Water Index (NDWI) and Normalized Difference Vegetation Index (NDVI) display positive trends, suggesting that water content and vegetation in the area are relatively healthy.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "Hybrid": {
+          "ms": 108.2399249989976,
+          "ranked": [
+            {
+              "report": "Dumka.txt",
+              "section": null,
+              "text": "**Summary for Farmers in {district}, Jharkhand:**\n\nThe Climate Resilient Agriculture analysis for {district}, Jharkhand suggests a few critical concerns and strengths based on the recent district climate data:",
+              "evidence_ids": []
+            },
+            {
+              "report": "Dhanbad.txt",
+              "section": "Summary",
+              "text": "District: Dhanbad\nSection: Summary\n\nParticulate Matter (PM2.5) is moderately elevated, with a Slope Score suggesting increasing levels, which might affect air quality and thus crop health. Soil moisture levels are around average, which could be supportive for agriculture if managed well. Nitrogen dioxide levels are increasing, as indicated by the maximum slope score, which might be linked to industrial activities or vehicular emissions affecting air quality.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Giridih.txt",
+              "section": "Summary for Giridih, Jharkhand",
+              "text": "District: Giridih\nSection: Summary for Giridih, Jharkhand\n\n**Temperature and Vegetation:** The district is experiencing a significant decline in land surface temperature (LST) with a DPPD score of -0.9347648977208015, indicating a cooling trend. However, vegetation, reflected by the Leaf Area Index (LAI) with a DPPD score of -0.453888423217224, is similarly showing a decrement, suggesting a possible stress on plant growth despite cooler temperatures.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": "Climate Resilience Analysis",
+              "text": "District: Purbi Singhbhum\nSection: Climate Resilience Analysis\n\n1. **Land Surface Temperature (LST):** Shows a negative trend with a DPPD score of -0.699, indicating that the average land surface temperature has decreased. This could be beneficial in mitigating heat stress on crops but may also signal a shift in seasonal temperature patterns.\n2. **Leaf Area Index:** The negative DPPD score of -0.403 suggests a decline in green leaf cover. This trend could imply less vegetation growth, affecting crop yields and biodiversity.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Kodarma.txt",
+              "section": "Temperature and Plant Growth",
+              "text": "District: Kodarma\nSection: Temperature and Plant Growth\n\nThe district is experiencing a negative trend in Land Surface Temperature (LST) as evident from the DPPD score of -0.905. This could indicate cooler temperatures that might impact growing seasons and crop types suited for cultivation. The decrease in the Leaf Area Index (LAI) with a DPPD score of -0.414 suggests reduced green leaf coverage, which could be affecting photosynthesis and overall crop health.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "Hybrid + reranker": {
+          "ms": 531.0933479977393,
+          "ranked": [
+            {
+              "report": "Dhanbad.txt",
+              "section": "Summary",
+              "text": "District: Dhanbad\nSection: Summary\n\nParticulate Matter (PM2.5) is moderately elevated, with a Slope Score suggesting increasing levels, which might affect air quality and thus crop health. Soil moisture levels are around average, which could be supportive for agriculture if managed well. Nitrogen dioxide levels are increasing, as indicated by the maximum slope score, which might be linked to industrial activities or vehicular emissions affecting air quality.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Giridih.txt",
+              "section": "Summary for Giridih, Jharkhand",
+              "text": "District: Giridih\nSection: Summary for Giridih, Jharkhand\n\n**Temperature and Vegetation:** The district is experiencing a significant decline in land surface temperature (LST) with a DPPD score of -0.9347648977208015, indicating a cooling trend. However, vegetation, reflected by the Leaf Area Index (LAI) with a DPPD score of -0.453888423217224, is similarly showing a decrement, suggesting a possible stress on plant growth despite cooler temperatures.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": "Climate Resilience Analysis",
+              "text": "District: Purbi Singhbhum\nSection: Climate Resilience Analysis\n\n1. **Land Surface Temperature (LST):** Shows a negative trend with a DPPD score of -0.699, indicating that the average land surface temperature has decreased. This could be beneficial in mitigating heat stress on crops but may also signal a shift in seasonal temperature patterns.\n2. **Leaf Area Index:** The negative DPPD score of -0.403 suggests a decline in green leaf cover. This trend could imply less vegetation growth, affecting crop yields and biodiversity.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Kodarma.txt",
+              "section": "Temperature and Plant Growth",
+              "text": "District: Kodarma\nSection: Temperature and Plant Growth\n\nThe district is experiencing a negative trend in Land Surface Temperature (LST) as evident from the DPPD score of -0.905. This could indicate cooler temperatures that might impact growing seasons and crop types suited for cultivation. The decrease in the Leaf Area Index (LAI) with a DPPD score of -0.414 suggests reduced green leaf coverage, which could be affecting photosynthesis and overall crop health.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Ranchi.txt",
+              "section": "Summary for Jharkhand District",
+              "text": "District: Ranchi\nSection: Summary for Jharkhand District\n\nFrom the provided climate data, key points that stand out for the district in Jharkhand are the land surface temperature and leaf area index, both showing declining trends as indicated by their negative DPPD (Deviation from Predicted Percentage Difference) scores. The Normalized Difference Water Index (NDWI) and Normalized Difference Vegetation Index (NDVI) display positive trends, suggesting that water content and vegetation in the area are relatively healthy.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        }
+      }
+    },
+    {
+      "query": "What does Dhanbad report about soil moisture?",
+      "evidence": [
+        {
+          "report": "Dhanbad.txt",
+          "section": "Summary",
+          "quote": "around average"
+        }
+      ],
+      "modes": {
+        "BM25": {
+          "ms": 4.508920999796828,
+          "ranked": [
+            {
+              "report": "Dumka.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index** and **Normalized Difference Water Index** both report negative DPPD scores. This reflects decreased vegetation density and available surface water, both essential for healthy crop growth.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Dumka.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index** and **Normalized Difference Water Index** both report negative DPPD scores. This reflects decreased vegetation density and available surface water, both essential for healthy crop growth.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Dumka.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index** and **Normalized Difference Water Index** both report negative DPPD scores. This reflects decreased vegetation density and available surface water, both essential for healthy crop growth.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Dumka.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index** and **Normalized Difference Water Index** both report negative DPPD scores. This reflects decreased vegetation density and available surface water, both essential for healthy crop growth.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Dumka.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index** and **Normalized Difference Water Index** both report negative DPPD scores. This reflects decreased vegetation density and available surface water, both essential for healthy crop growth.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "FAISS": {
+          "ms": 113.57742099971802,
+          "ranked": [
+            {
+              "report": "Garhwa.txt",
+              "section": null,
+              "text": "- **Soil Moisture** levels are moderate (mean: 0.2779093329013955), essential for crop cultivation but might require careful management depending on local crop needs.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Sahibganj.txt",
+              "section": "Summary",
+              "text": "District: Sahibganj\nSection: Summary\n\n. Soil moisture levels are quite favorable with a mean value of approximately 0.68, which is beneficial for agricultural activities.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Kodarma.txt",
+              "section": null,
+              "text": "increasing industrial activity or vehicular emissions, which requires monitoring due to potential adverse effects on crop health. Soil moisture appears adequate with a mean value of 0.268, important for sustenance of crops and reducing irrigation demand.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Gumla.txt",
+              "section": null,
+              "text": "- **Soil Moisture** levels are moderate (mean: 0.5331), essential for sustaining crop growth.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Garhwa.txt",
+              "section": null,
+              "text": "- **Soil Moisture** levels are moderate (mean: 0.2779093329013955), essential for crop cultivation but might require careful management depending on local crop needs.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "Hybrid": {
+          "ms": 128.29357299960975,
+          "ranked": [
+            {
+              "report": "Dumka.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index** and **Normalized Difference Water Index** both report negative DPPD scores. This reflects decreased vegetation density and available surface water, both essential for healthy crop growth.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Garhwa.txt",
+              "section": null,
+              "text": "- **Soil Moisture** levels are moderate (mean: 0.2779093329013955), essential for crop cultivation but might require careful management depending on local crop needs.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Sahibganj.txt",
+              "section": "Summary",
+              "text": "District: Sahibganj\nSection: Summary\n\n. Soil moisture levels are quite favorable with a mean value of approximately 0.68, which is beneficial for agricultural activities.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Kodarma.txt",
+              "section": null,
+              "text": "increasing industrial activity or vehicular emissions, which requires monitoring due to potential adverse effects on crop health. Soil moisture appears adequate with a mean value of 0.268, important for sustenance of crops and reducing irrigation demand.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Gumla.txt",
+              "section": null,
+              "text": "- **Soil Moisture** levels are moderate (mean: 0.5331), essential for sustaining crop growth.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "Hybrid + reranker": {
+          "ms": 259.4686410011491,
+          "ranked": [
+            {
+              "report": "Sahibganj.txt",
+              "section": "Summary",
+              "text": "District: Sahibganj\nSection: Summary\n\n. Soil moisture levels are quite favorable with a mean value of approximately 0.68, which is beneficial for agricultural activities.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Kodarma.txt",
+              "section": null,
+              "text": "increasing industrial activity or vehicular emissions, which requires monitoring due to potential adverse effects on crop health. Soil moisture appears adequate with a mean value of 0.268, important for sustenance of crops and reducing irrigation demand.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Garhwa.txt",
+              "section": null,
+              "text": "- **Soil Moisture** levels are moderate (mean: 0.2779093329013955), essential for crop cultivation but might require careful management depending on local crop needs.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Gumla.txt",
+              "section": null,
+              "text": "- **Soil Moisture** levels are moderate (mean: 0.5331), essential for sustaining crop growth.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Dumka.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index** and **Normalized Difference Water Index** both report negative DPPD scores. This reflects decreased vegetation density and available surface water, both essential for healthy crop growth.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        }
+      }
+    },
+    {
+      "query": "What does the NDVI suggest about Dumka's vegetation?",
+      "evidence": [
+        {
+          "report": "Dumka.txt",
+          "section": "Summary for Farmers in {district}, Jharkhand",
+          "quote": "healthy vegetation cover"
+        }
+      ],
+      "modes": {
+        "BM25": {
+          "ms": 4.719286000181455,
+          "ranked": [
+            {
+              "report": "Sahibganj.txt",
+              "section": null,
+              "text": "In the district of Jharkhand, the climate data reflects some challenges and opportunities for farming. The Negative DPPD scores for Land Surface Temperature, Leaf Area Index, and Normalized Difference Water Index suggest that the district has experienced declines in conditions favorable for robust vegetation growth and water availability. However, the NDVI score is positive,",
+              "evidence_ids": []
+            },
+            {
+              "report": "Sahibganj.txt",
+              "section": null,
+              "text": "In the district of Jharkhand, the climate data reflects some challenges and opportunities for farming. The Negative DPPD scores for Land Surface Temperature, Leaf Area Index, and Normalized Difference Water Index suggest that the district has experienced declines in conditions favorable for robust vegetation growth and water availability. However, the NDVI score is positive,",
+              "evidence_ids": []
+            },
+            {
+              "report": "Sahibganj.txt",
+              "section": null,
+              "text": "In the district of Jharkhand, the climate data reflects some challenges and opportunities for farming. The Negative DPPD scores for Land Surface Temperature, Leaf Area Index, and Normalized Difference Water Index suggest that the district has experienced declines in conditions favorable for robust vegetation growth and water availability. However, the NDVI score is positive,",
+              "evidence_ids": []
+            },
+            {
+              "report": "Sahibganj.txt",
+              "section": null,
+              "text": "In the district of Jharkhand, the climate data reflects some challenges and opportunities for farming. The Negative DPPD scores for Land Surface Temperature, Leaf Area Index, and Normalized Difference Water Index suggest that the district has experienced declines in conditions favorable for robust vegetation growth and water availability. However, the NDVI score is positive,",
+              "evidence_ids": []
+            },
+            {
+              "report": "Sahibganj.txt",
+              "section": null,
+              "text": "In the district of Jharkhand, the climate data reflects some challenges and opportunities for farming. The Negative DPPD scores for Land Surface Temperature, Leaf Area Index, and Normalized Difference Water Index suggest that the district has experienced declines in conditions favorable for robust vegetation growth and water availability. However, the NDVI score is positive,",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "FAISS": {
+          "ms": 135.07820999984688,
+          "ranked": [
+            {
+              "report": "Dumka.txt",
+              "section": "Summary for Farmers in Dumka, Jharkhand",
+              "text": "District: Dumka\nSection: Summary for Farmers in Dumka, Jharkhand\n\n3. A positive score in **Normalized Difference Vegetation Index (NDVI)** suggests that despite these challenges, the area has had some healthy vegetation cover, beneficial for maintaining agriculture.\n4. Air quality assessments show a relatively low PM2.5 level but increasing levels of Nitrogen Dioxide (NO2), which could impact plant health and agricultural productivity.\n5. **Soil Moisture** levels are moderate, which is crucial for sustaining crop growth without additional irrigation systems.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "4. **Normalized Difference Vegetation Index (NDVI)**: A score of 0.5870339377582242 is moderately positive, suggesting that while the vegetation is generally healthy, there might be areas or times of the year where this is not the case.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Dumka.txt",
+              "section": "Insight for Farmers",
+              "text": "District: Dumka\nSection: Insight for Farmers\n\nFarmers should consider adapting their crop choices and farming techniques to cope with cooler temperatures and reduced water availability. The health of the vegetation in terms of NDVI offers a positive note, yet the emerging challenges of air quality and sustained soil moisture require specific attention. Implementing soil conservation methods, choosing drought-resistant crop varieties, and considering air quality improvement measures could enhance long-term sustainability and productivity in agriculture for the Dumka.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Ranchi.txt",
+              "section": null,
+              "text": "Vegetation Index (NDVI) display positive trends, suggesting that water content and vegetation in the area are relatively healthy.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Simdega.txt",
+              "section": "Summary",
+              "text": "District: Simdega\nSection: Summary\n\n3. In contrast, **Normalized Difference Vegetation Index** (NDVI) has a positive score of 0.340162. It indicates that despite the challenges, vegetation vigor somewhat remains or is improving, potentially due to adaptive farming techniques or specific crop resilience.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 1,
+          "rr": 1.0,
+          "matched_evidence_ids": [
+            0
+          ]
+        },
+        "Hybrid": {
+          "ms": 216.09989799981122,
+          "ranked": [
+            {
+              "report": "Sahibganj.txt",
+              "section": null,
+              "text": "In the district of Jharkhand, the climate data reflects some challenges and opportunities for farming. The Negative DPPD scores for Land Surface Temperature, Leaf Area Index, and Normalized Difference Water Index suggest that the district has experienced declines in conditions favorable for robust vegetation growth and water availability. However, the NDVI score is positive,",
+              "evidence_ids": []
+            },
+            {
+              "report": "Dumka.txt",
+              "section": "Summary for Farmers in Dumka, Jharkhand",
+              "text": "District: Dumka\nSection: Summary for Farmers in Dumka, Jharkhand\n\n3. A positive score in **Normalized Difference Vegetation Index (NDVI)** suggests that despite these challenges, the area has had some healthy vegetation cover, beneficial for maintaining agriculture.\n4. Air quality assessments show a relatively low PM2.5 level but increasing levels of Nitrogen Dioxide (NO2), which could impact plant health and agricultural productivity.\n5. **Soil Moisture** levels are moderate, which is crucial for sustaining crop growth without additional irrigation systems.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "4. **Normalized Difference Vegetation Index (NDVI)**: A score of 0.5870339377582242 is moderately positive, suggesting that while the vegetation is generally healthy, there might be areas or times of the year where this is not the case.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Dumka.txt",
+              "section": "Insight for Farmers",
+              "text": "District: Dumka\nSection: Insight for Farmers\n\nFarmers should consider adapting their crop choices and farming techniques to cope with cooler temperatures and reduced water availability. The health of the vegetation in terms of NDVI offers a positive note, yet the emerging challenges of air quality and sustained soil moisture require specific attention. Implementing soil conservation methods, choosing drought-resistant crop varieties, and considering air quality improvement measures could enhance long-term sustainability and productivity in agriculture for the Dumka.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Ranchi.txt",
+              "section": null,
+              "text": "Vegetation Index (NDVI) display positive trends, suggesting that water content and vegetation in the area are relatively healthy.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 1,
+          "rr": 0.5,
+          "matched_evidence_ids": [
+            0
+          ]
+        },
+        "Hybrid + reranker": {
+          "ms": 581.7235889990116,
+          "ranked": [
+            {
+              "report": "Dumka.txt",
+              "section": "Summary for Farmers in Dumka, Jharkhand",
+              "text": "District: Dumka\nSection: Summary for Farmers in Dumka, Jharkhand\n\n3. A positive score in **Normalized Difference Vegetation Index (NDVI)** suggests that despite these challenges, the area has had some healthy vegetation cover, beneficial for maintaining agriculture.\n4. Air quality assessments show a relatively low PM2.5 level but increasing levels of Nitrogen Dioxide (NO2), which could impact plant health and agricultural productivity.\n5. **Soil Moisture** levels are moderate, which is crucial for sustaining crop growth without additional irrigation systems.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Dumka.txt",
+              "section": "Insight for Farmers",
+              "text": "District: Dumka\nSection: Insight for Farmers\n\nFarmers should consider adapting their crop choices and farming techniques to cope with cooler temperatures and reduced water availability. The health of the vegetation in terms of NDVI offers a positive note, yet the emerging challenges of air quality and sustained soil moisture require specific attention. Implementing soil conservation methods, choosing drought-resistant crop varieties, and considering air quality improvement measures could enhance long-term sustainability and productivity in agriculture for the Dumka.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Ranchi.txt",
+              "section": null,
+              "text": "Vegetation Index (NDVI) display positive trends, suggesting that water content and vegetation in the area are relatively healthy.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "4. **Normalized Difference Vegetation Index (NDVI)**: A score of 0.5870339377582242 is moderately positive, suggesting that while the vegetation is generally healthy, there might be areas or times of the year where this is not the case.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Simdega.txt",
+              "section": "Summary",
+              "text": "District: Simdega\nSection: Summary\n\n3. In contrast, **Normalized Difference Vegetation Index** (NDVI) has a positive score of 0.340162. It indicates that despite the challenges, vegetation vigor somewhat remains or is improving, potentially due to adaptive farming techniques or specific crop resilience.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 1,
+          "rr": 1.0,
+          "matched_evidence_ids": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "query": "What was Garhwa\u2019s LAI score?",
+      "evidence": [
+        {
+          "report": "Garhwa.txt",
+          "section": "Summary",
+          "quote": "-0.5428098259674023"
+        }
+      ],
+      "modes": {
+        "BM25": {
+          "ms": 4.403003000334138,
+          "ranked": [
+            {
+              "report": "Pashchimi Singhbhum.txt",
+              "section": null,
+              "text": "5. **Diversification and Crop Rotation**: Employing crop diversification and rotation strategies could help manage the negative impacts on LAI while making full use of favorable NDVI and NDWI scores.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Pashchimi Singhbhum.txt",
+              "section": null,
+              "text": "5. **Diversification and Crop Rotation**: Employing crop diversification and rotation strategies could help manage the negative impacts on LAI while making full use of favorable NDVI and NDWI scores.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Khunti.txt",
+              "section": null,
+              "text": "- **Adjusting Farm Practices**: Due to decreasing LST and LAI scores, adjusting the planting schedules and choosing crop varieties resilient to cooler and low biomass conditions might be necessary.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Pashchimi Singhbhum.txt",
+              "section": null,
+              "text": "5. **Diversification and Crop Rotation**: Employing crop diversification and rotation strategies could help manage the negative impacts on LAI while making full use of favorable NDVI and NDWI scores.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Khunti.txt",
+              "section": null,
+              "text": "- **Adjusting Farm Practices**: Due to decreasing LST and LAI scores, adjusting the planting schedules and choosing crop varieties resilient to cooler and low biomass conditions might be necessary.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "FAISS": {
+          "ms": 116.89437299901329,
+          "ranked": [
+            {
+              "report": "Bokaro.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** The negative DPPD score of -0.623 indicates a reduction in green leaf density, possibly due to vegetation stress or seasonal changes which could impact crop yields.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "3. **Normalized Difference Water Index (NDWI)**: The perfect score of 1.0 showcases excellent water content in vegetation \u2014 a very positive sign for crop health and water management efficiency in the district.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Godda.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** With a negative DPPD score (-0.598), LAI is decreasing, suggesting less green leaf coverage. It may be beneficial to implement soil conservation practices and choose crop types with better canopy growth to improve photosynthesis efficiency.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Bokaro.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** The negative DPPD score of -0.623 indicates a reduction in green leaf density, possibly due to vegetation stress or seasonal changes which could impact crop yields.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Bokaro.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** The negative DPPD score of -0.623 indicates a reduction in green leaf density, possibly due to vegetation stress or seasonal changes which could impact crop yields.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "Hybrid": {
+          "ms": 98.85425299944472,
+          "ranked": [
+            {
+              "report": "Bokaro.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** The negative DPPD score of -0.623 indicates a reduction in green leaf density, possibly due to vegetation stress or seasonal changes which could impact crop yields.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Pashchimi Singhbhum.txt",
+              "section": null,
+              "text": "5. **Diversification and Crop Rotation**: Employing crop diversification and rotation strategies could help manage the negative impacts on LAI while making full use of favorable NDVI and NDWI scores.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "3. **Normalized Difference Water Index (NDWI)**: The perfect score of 1.0 showcases excellent water content in vegetation \u2014 a very positive sign for crop health and water management efficiency in the district.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Godda.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** With a negative DPPD score (-0.598), LAI is decreasing, suggesting less green leaf coverage. It may be beneficial to implement soil conservation practices and choose crop types with better canopy growth to improve photosynthesis efficiency.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Khunti.txt",
+              "section": null,
+              "text": "- **Adjusting Farm Practices**: Due to decreasing LST and LAI scores, adjusting the planting schedules and choosing crop varieties resilient to cooler and low biomass conditions might be necessary.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "Hybrid + reranker": {
+          "ms": 246.16220999814686,
+          "ranked": [
+            {
+              "report": "Godda.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** With a negative DPPD score (-0.598), LAI is decreasing, suggesting less green leaf coverage. It may be beneficial to implement soil conservation practices and choose crop types with better canopy growth to improve photosynthesis efficiency.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Bokaro.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** The negative DPPD score of -0.623 indicates a reduction in green leaf density, possibly due to vegetation stress or seasonal changes which could impact crop yields.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Pashchimi Singhbhum.txt",
+              "section": null,
+              "text": "5. **Diversification and Crop Rotation**: Employing crop diversification and rotation strategies could help manage the negative impacts on LAI while making full use of favorable NDVI and NDWI scores.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Khunti.txt",
+              "section": null,
+              "text": "- **Adjusting Farm Practices**: Due to decreasing LST and LAI scores, adjusting the planting schedules and choosing crop varieties resilient to cooler and low biomass conditions might be necessary.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "3. **Normalized Difference Water Index (NDWI)**: The perfect score of 1.0 showcases excellent water content in vegetation \u2014 a very positive sign for crop health and water management efficiency in the district.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        }
+      }
+    },
+    {
+      "query": "What is Giridih's average soil moisture?",
+      "evidence": [
+        {
+          "report": "Giridih.txt",
+          "section": "Summary for {district}, Jharkhand",
+          "quote": "0.3583353315105779"
+        }
+      ],
+      "modes": {
+        "BM25": {
+          "ms": 3.267065998443286,
+          "ranked": [
+            {
+              "report": "Giridih.txt",
+              "section": null,
+              "text": "Soil moisture levels are moderate with an average value of 0.3583353315105779, supporting the adequate water availability for crops.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Giridih.txt",
+              "section": null,
+              "text": "Soil moisture levels are moderate with an average value of 0.3583353315105779, supporting the adequate water availability for crops.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Giridih.txt",
+              "section": null,
+              "text": "Soil moisture levels are moderate with an average value of 0.3583353315105779, supporting the adequate water availability for crops.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Giridih.txt",
+              "section": null,
+              "text": "Soil moisture levels are moderate with an average value of 0.3583353315105779, supporting the adequate water availability for crops.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Giridih.txt",
+              "section": null,
+              "text": "Soil moisture levels are moderate with an average value of 0.3583353315105779, supporting the adequate water availability for crops.",
+              "evidence_ids": [
+                0
+              ]
+            }
+          ],
+          "hit": 1,
+          "rr": 1.0,
+          "matched_evidence_ids": [
+            0
+          ]
+        },
+        "FAISS": {
+          "ms": 108.84452599930228,
+          "ranked": [
+            {
+              "report": "Giridih.txt",
+              "section": null,
+              "text": "Soil moisture levels are moderate with an average value of 0.3583353315105779, supporting the adequate water availability for crops.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Jamtara.txt",
+              "section": null,
+              "text": "- **Soil Moisture**: The mean zonal stat of 0.721 suggests good soil moisture content, favorable for agriculture.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Garhwa.txt",
+              "section": null,
+              "text": "- **Soil Moisture** levels are moderate (mean: 0.2779093329013955), essential for crop cultivation but might require careful management depending on local crop needs.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Giridih.txt",
+              "section": null,
+              "text": "Soil moisture levels are moderate with an average value of 0.3583353315105779, supporting the adequate water availability for crops.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Giridih.txt",
+              "section": null,
+              "text": "Soil moisture levels are moderate with an average value of 0.3583353315105779, supporting the adequate water availability for crops.",
+              "evidence_ids": [
+                0
+              ]
+            }
+          ],
+          "hit": 1,
+          "rr": 1.0,
+          "matched_evidence_ids": [
+            0
+          ]
+        },
+        "Hybrid": {
+          "ms": 105.6610110008478,
+          "ranked": [
+            {
+              "report": "Giridih.txt",
+              "section": null,
+              "text": "Soil moisture levels are moderate with an average value of 0.3583353315105779, supporting the adequate water availability for crops.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Jamtara.txt",
+              "section": null,
+              "text": "- **Soil Moisture**: The mean zonal stat of 0.721 suggests good soil moisture content, favorable for agriculture.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Garhwa.txt",
+              "section": null,
+              "text": "- **Soil Moisture** levels are moderate (mean: 0.2779093329013955), essential for crop cultivation but might require careful management depending on local crop needs.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 1,
+          "rr": 1.0,
+          "matched_evidence_ids": [
+            0
+          ]
+        },
+        "Hybrid + reranker": {
+          "ms": 175.8788290007942,
+          "ranked": [
+            {
+              "report": "Giridih.txt",
+              "section": null,
+              "text": "Soil moisture levels are moderate with an average value of 0.3583353315105779, supporting the adequate water availability for crops.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Jamtara.txt",
+              "section": null,
+              "text": "- **Soil Moisture**: The mean zonal stat of 0.721 suggests good soil moisture content, favorable for agriculture.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Garhwa.txt",
+              "section": null,
+              "text": "- **Soil Moisture** levels are moderate (mean: 0.2779093329013955), essential for crop cultivation but might require careful management depending on local crop needs.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 1,
+          "rr": 1.0,
+          "matched_evidence_ids": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "query": "How stable is water availability in Godda?",
+      "evidence": [
+        {
+          "report": "Godda.txt",
+          "section": "Climate Resilience Strategies",
+          "quote": "0.0066"
+        }
+      ],
+      "modes": {
+        "BM25": {
+          "ms": 5.763807001130772,
+          "ranked": [
+            {
+              "report": "Simdega.txt",
+              "section": null,
+              "text": "2. **Normalized Difference Water Index** (NDWD), which indicates water content in vegetation, also shows a decline with a DPPD score of -0.397804. This suggests possible water stress or reduced water availability in the area.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Simdega.txt",
+              "section": null,
+              "text": "2. **Normalized Difference Water Index** (NDWD), which indicates water content in vegetation, also shows a decline with a DPPD score of -0.397804. This suggests possible water stress or reduced water availability in the area.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Simdega.txt",
+              "section": null,
+              "text": "2. **Normalized Difference Water Index** (NDWD), which indicates water content in vegetation, also shows a decline with a DPPD score of -0.397804. This suggests possible water stress or reduced water availability in the area.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Simdega.txt",
+              "section": null,
+              "text": "2. **Normalized Difference Water Index** (NDWD), which indicates water content in vegetation, also shows a decline with a DPPD score of -0.397804. This suggests possible water stress or reduced water availability in the area.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Simdega.txt",
+              "section": null,
+              "text": "2. **Normalized Difference Water Index** (NDWD), which indicates water content in vegetation, also shows a decline with a DPPD score of -0.397804. This suggests possible water stress or reduced water availability in the area.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "FAISS": {
+          "ms": 89.64703300080146,
+          "ranked": [
+            {
+              "report": "Godda.txt",
+              "section": null,
+              "text": "3. **Normalized Difference Water Index (NDWI) and Soil Moisture:** A nearly neutral NDWI score (0.0066) and moderate soil moisture mean (0.255) show that water availability is relatively stable. Maintain or improve water management strategies like mulching, and consider rainwater harvesting to counter any unexpected dry spells.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Godda.txt",
+              "section": "Insights",
+              "text": "District: Godda\nSection: Insights\n\n- **Adaptation to Cooling Temperatures:** With cooling trends in LST, Godda farmers should consider adjusting their crop calendars and exploring crop variants suitable for cooler temperatures.\n- **Improving Canopy Management:** Given the decrease in LAI, enhancing leaf coverage through better agronomic practices could increase the area's photosynthetic capacity and overall crop health.\n- **Water Resource Management:** The district's current stable water indication needs to be judiciously managed to prevent any stress during less favorable conditions.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Giridih.txt",
+              "section": "Summary for Giridih, Jharkhand",
+              "text": "District: Giridih\nSection: Summary for Giridih, Jharkhand\n\n**Water and Soil Conditions:** Improved conditions are noted in terms of water availability and vegetation health as indicated by the positive DPPD scores for the Normalized Difference Water Index (0.5239334879174021) and the NDVI (0.7524826395288574), respectively. These suggest healthier vegetation and better surface water content. Soil moisture levels are moderate with an average value of 0.3583353315105779, supporting the adequate water availability for crops.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Giridih.txt",
+              "section": null,
+              "text": "Soil moisture levels are moderate with an average value of 0.3583353315105779, supporting the adequate water availability for crops.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Jamtara.txt",
+              "section": null,
+              "text": "3. **Water Conservation**: Slight decrease in NDWI highlights the importance of efficient water management strategies to ensure availability during low moisture periods.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 1,
+          "rr": 1.0,
+          "matched_evidence_ids": [
+            0
+          ]
+        },
+        "Hybrid": {
+          "ms": 98.24144499907561,
+          "ranked": [
+            {
+              "report": "Simdega.txt",
+              "section": null,
+              "text": "2. **Normalized Difference Water Index** (NDWD), which indicates water content in vegetation, also shows a decline with a DPPD score of -0.397804. This suggests possible water stress or reduced water availability in the area.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Godda.txt",
+              "section": null,
+              "text": "3. **Normalized Difference Water Index (NDWI) and Soil Moisture:** A nearly neutral NDWI score (0.0066) and moderate soil moisture mean (0.255) show that water availability is relatively stable. Maintain or improve water management strategies like mulching, and consider rainwater harvesting to counter any unexpected dry spells.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Godda.txt",
+              "section": "Insights",
+              "text": "District: Godda\nSection: Insights\n\n- **Adaptation to Cooling Temperatures:** With cooling trends in LST, Godda farmers should consider adjusting their crop calendars and exploring crop variants suitable for cooler temperatures.\n- **Improving Canopy Management:** Given the decrease in LAI, enhancing leaf coverage through better agronomic practices could increase the area's photosynthetic capacity and overall crop health.\n- **Water Resource Management:** The district's current stable water indication needs to be judiciously managed to prevent any stress during less favorable conditions.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Giridih.txt",
+              "section": "Summary for Giridih, Jharkhand",
+              "text": "District: Giridih\nSection: Summary for Giridih, Jharkhand\n\n**Water and Soil Conditions:** Improved conditions are noted in terms of water availability and vegetation health as indicated by the positive DPPD scores for the Normalized Difference Water Index (0.5239334879174021) and the NDVI (0.7524826395288574), respectively. These suggest healthier vegetation and better surface water content. Soil moisture levels are moderate with an average value of 0.3583353315105779, supporting the adequate water availability for crops.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Giridih.txt",
+              "section": null,
+              "text": "Soil moisture levels are moderate with an average value of 0.3583353315105779, supporting the adequate water availability for crops.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 1,
+          "rr": 0.5,
+          "matched_evidence_ids": [
+            0
+          ]
+        },
+        "Hybrid + reranker": {
+          "ms": 487.4118119987543,
+          "ranked": [
+            {
+              "report": "Godda.txt",
+              "section": "Insights",
+              "text": "District: Godda\nSection: Insights\n\n- **Adaptation to Cooling Temperatures:** With cooling trends in LST, Godda farmers should consider adjusting their crop calendars and exploring crop variants suitable for cooler temperatures.\n- **Improving Canopy Management:** Given the decrease in LAI, enhancing leaf coverage through better agronomic practices could increase the area's photosynthetic capacity and overall crop health.\n- **Water Resource Management:** The district's current stable water indication needs to be judiciously managed to prevent any stress during less favorable conditions.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Godda.txt",
+              "section": null,
+              "text": "3. **Normalized Difference Water Index (NDWI) and Soil Moisture:** A nearly neutral NDWI score (0.0066) and moderate soil moisture mean (0.255) show that water availability is relatively stable. Maintain or improve water management strategies like mulching, and consider rainwater harvesting to counter any unexpected dry spells.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Simdega.txt",
+              "section": null,
+              "text": "2. **Normalized Difference Water Index** (NDWD), which indicates water content in vegetation, also shows a decline with a DPPD score of -0.397804. This suggests possible water stress or reduced water availability in the area.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Giridih.txt",
+              "section": "Summary for Giridih, Jharkhand",
+              "text": "District: Giridih\nSection: Summary for Giridih, Jharkhand\n\n**Water and Soil Conditions:** Improved conditions are noted in terms of water availability and vegetation health as indicated by the positive DPPD scores for the Normalized Difference Water Index (0.5239334879174021) and the NDVI (0.7524826395288574), respectively. These suggest healthier vegetation and better surface water content. Soil moisture levels are moderate with an average value of 0.3583353315105779, supporting the adequate water availability for crops.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Giridih.txt",
+              "section": null,
+              "text": "Soil moisture levels are moderate with an average value of 0.3583353315105779, supporting the adequate water availability for crops.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 1,
+          "rr": 0.5,
+          "matched_evidence_ids": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "query": "Compare land surface temperature scores for Bokaro and Deoghar.",
+      "evidence": [
+        {
+          "report": "Bokaro.txt",
+          "section": "Summary",
+          "quote": "-0.911"
+        },
+        {
+          "report": "Deoghar.txt",
+          "section": "Summary",
+          "quote": "-0.922"
+        }
+      ],
+      "modes": {
+        "BM25": {
+          "ms": 5.326972001057584,
+          "ranked": [
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "#### Climate Resilience Analysis:\n1. **Land Surface Temperature (LST):** Shows a negative trend with a DPPD score of -0.699, indicating that the average land surface temperature has decreased. This could be beneficial in mitigating heat stress on crops but may also signal a shift in seasonal temperature patterns.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "#### Climate Resilience Analysis:\n1. **Land Surface Temperature (LST):** Shows a negative trend with a DPPD score of -0.699, indicating that the average land surface temperature has decreased. This could be beneficial in mitigating heat stress on crops but may also signal a shift in seasonal temperature patterns.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "#### Climate Resilience Analysis:\n1. **Land Surface Temperature (LST):** Shows a negative trend with a DPPD score of -0.699, indicating that the average land surface temperature has decreased. This could be beneficial in mitigating heat stress on crops but may also signal a shift in seasonal temperature patterns.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "#### Climate Resilience Analysis:\n1. **Land Surface Temperature (LST):** Shows a negative trend with a DPPD score of -0.699, indicating that the average land surface temperature has decreased. This could be beneficial in mitigating heat stress on crops but may also signal a shift in seasonal temperature patterns.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "#### Climate Resilience Analysis:\n1. **Land Surface Temperature (LST):** Shows a negative trend with a DPPD score of -0.699, indicating that the average land surface temperature has decreased. This could be beneficial in mitigating heat stress on crops but may also signal a shift in seasonal temperature patterns.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "FAISS": {
+          "ms": 128.3147900012409,
+          "ranked": [
+            {
+              "report": "Simdega.txt",
+              "section": null,
+              "text": "### Summary\nThe district in Jharkhand shows mixed trends in its climate data:\n\n1. **Land Surface Temperature and Leaf Area Index** have both decreased as indicated by negative DPPD scores of -0.752796 and -0.476130 respectively. This implies a reduction in surface warming and the density of green foliage coverage.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Gumla.txt",
+              "section": "Key Climate Data Points",
+              "text": "District: Gumla\nSection: Key Climate Data Points\n\n- **Land Surface Temperature (LST)** is declining (-0.6998 DPPD score), indicating a trend of cooling, possibly due to changes in land use or increased vegetation cover.\n- **Leaf Area Index** shows a negative trend (-0.5653 DPPD score), suggesting a reduction in the amount of leaf material per area, which could affect plant productivity.\n- **Normalized Difference Water Index** has a slight negative trend (-0.1294), indicating a potential decrease in surface water or moisture content in soil and plants.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Bokaro.txt",
+              "section": null,
+              "text": "### Summary:\nThe analysis from the district in Jharkhand shows varying metrics on the components crucial for agriculture:\n\n1. **Land Surface Temperature (LST):** Shows a notable decline with a DPPD (Daily Percentile Point Difference) score of -0.911. This suggests cooler surface temperatures which may influence growing seasons and crop types viable in this region.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Ranchi.txt",
+              "section": null,
+              "text": "From the provided climate data, key points that stand out for the district in Jharkhand are the land surface temperature and leaf area index, both showing declining trends as indicated by their negative DPPD (Deviation from Predicted Percentage Difference) scores. The Normalized Difference Water Index (NDWI) and Normalized Difference Vegetation Index (NDVI) display positive",
+              "evidence_ids": []
+            },
+            {
+              "report": "Simdega.txt",
+              "section": null,
+              "text": "### Summary\nThe district in Jharkhand shows mixed trends in its climate data:\n\n1. **Land Surface Temperature and Leaf Area Index** have both decreased as indicated by negative DPPD scores of -0.752796 and -0.476130 respectively. This implies a reduction in surface warming and the density of green foliage coverage.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 1,
+          "rr": 0.3333333333333333,
+          "matched_evidence_ids": [
+            0
+          ]
+        },
+        "Hybrid": {
+          "ms": 132.46202200025436,
+          "ranked": [
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "#### Climate Resilience Analysis:\n1. **Land Surface Temperature (LST):** Shows a negative trend with a DPPD score of -0.699, indicating that the average land surface temperature has decreased. This could be beneficial in mitigating heat stress on crops but may also signal a shift in seasonal temperature patterns.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Simdega.txt",
+              "section": null,
+              "text": "### Summary\nThe district in Jharkhand shows mixed trends in its climate data:\n\n1. **Land Surface Temperature and Leaf Area Index** have both decreased as indicated by negative DPPD scores of -0.752796 and -0.476130 respectively. This implies a reduction in surface warming and the density of green foliage coverage.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Gumla.txt",
+              "section": "Key Climate Data Points",
+              "text": "District: Gumla\nSection: Key Climate Data Points\n\n- **Land Surface Temperature (LST)** is declining (-0.6998 DPPD score), indicating a trend of cooling, possibly due to changes in land use or increased vegetation cover.\n- **Leaf Area Index** shows a negative trend (-0.5653 DPPD score), suggesting a reduction in the amount of leaf material per area, which could affect plant productivity.\n- **Normalized Difference Water Index** has a slight negative trend (-0.1294), indicating a potential decrease in surface water or moisture content in soil and plants.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Bokaro.txt",
+              "section": null,
+              "text": "### Summary:\nThe analysis from the district in Jharkhand shows varying metrics on the components crucial for agriculture:\n\n1. **Land Surface Temperature (LST):** Shows a notable decline with a DPPD (Daily Percentile Point Difference) score of -0.911. This suggests cooler surface temperatures which may influence growing seasons and crop types viable in this region.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Ranchi.txt",
+              "section": null,
+              "text": "From the provided climate data, key points that stand out for the district in Jharkhand are the land surface temperature and leaf area index, both showing declining trends as indicated by their negative DPPD (Deviation from Predicted Percentage Difference) scores. The Normalized Difference Water Index (NDWI) and Normalized Difference Vegetation Index (NDVI) display positive",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 1,
+          "rr": 0.25,
+          "matched_evidence_ids": [
+            0
+          ]
+        },
+        "Hybrid + reranker": {
+          "ms": 467.6111499993567,
+          "ranked": [
+            {
+              "report": "Bokaro.txt",
+              "section": null,
+              "text": "### Summary:\nThe analysis from the district in Jharkhand shows varying metrics on the components crucial for agriculture:\n\n1. **Land Surface Temperature (LST):** Shows a notable decline with a DPPD (Daily Percentile Point Difference) score of -0.911. This suggests cooler surface temperatures which may influence growing seasons and crop types viable in this region.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "#### Climate Resilience Analysis:\n1. **Land Surface Temperature (LST):** Shows a negative trend with a DPPD score of -0.699, indicating that the average land surface temperature has decreased. This could be beneficial in mitigating heat stress on crops but may also signal a shift in seasonal temperature patterns.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Simdega.txt",
+              "section": null,
+              "text": "### Summary\nThe district in Jharkhand shows mixed trends in its climate data:\n\n1. **Land Surface Temperature and Leaf Area Index** have both decreased as indicated by negative DPPD scores of -0.752796 and -0.476130 respectively. This implies a reduction in surface warming and the density of green foliage coverage.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Gumla.txt",
+              "section": "Key Climate Data Points",
+              "text": "District: Gumla\nSection: Key Climate Data Points\n\n- **Land Surface Temperature (LST)** is declining (-0.6998 DPPD score), indicating a trend of cooling, possibly due to changes in land use or increased vegetation cover.\n- **Leaf Area Index** shows a negative trend (-0.5653 DPPD score), suggesting a reduction in the amount of leaf material per area, which could affect plant productivity.\n- **Normalized Difference Water Index** has a slight negative trend (-0.1294), indicating a potential decrease in surface water or moisture content in soil and plants.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Ranchi.txt",
+              "section": null,
+              "text": "From the provided climate data, key points that stand out for the district in Jharkhand are the land surface temperature and leaf area index, both showing declining trends as indicated by their negative DPPD (Deviation from Predicted Percentage Difference) scores. The Normalized Difference Water Index (NDWI) and Normalized Difference Vegetation Index (NDVI) display positive",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 1,
+          "rr": 1.0,
+          "matched_evidence_ids": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "query": "Compare the reported NDVI scores for Chatra and Giridih.",
+      "evidence": [
+        {
+          "report": "Chatra.txt",
+          "section": "Summary for Farmers in Jharkhand District",
+          "quote": "0.4821"
+        },
+        {
+          "report": "Giridih.txt",
+          "section": "Summary for {district}, Jharkhand",
+          "quote": "0.7524826395288574"
+        }
+      ],
+      "modes": {
+        "BM25": {
+          "ms": 4.534630999842193,
+          "ranked": [
+            {
+              "report": "Chatra.txt",
+              "section": "Insight for Climate Resilient Farming",
+              "text": "District: Chatra\nSection: Insight for Climate Resilient Farming\n\n3. **Crop Monitoring and Soil Improvements:** Use the positive NDVI as an indicator for plant health monitoring. Introduce organic matter and soil amendments to enhance water retention and counter the negative impacts on the Leaf Area Index.\n4. **Air Quality Management:** Address rising pollution by integrating barriers (such as tree lines) and exploring less pollution-sensitive crop varieties or timing agricultural practices to avoid peak pollution times.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Giridih.txt",
+              "section": null,
+              "text": "**Water and Soil Conditions:** Improved conditions are noted in terms of water availability and vegetation health as indicated by the positive DPPD scores for the Normalized Difference Water Index (0.5239334879174021) and the NDVI (0.7524826395288574), respectively. These suggest healthier vegetation and better surface water content. Soil moisture levels are moderate with an",
+              "evidence_ids": [
+                1
+              ]
+            },
+            {
+              "report": "Giridih.txt",
+              "section": null,
+              "text": "**Water and Soil Conditions:** Improved conditions are noted in terms of water availability and vegetation health as indicated by the positive DPPD scores for the Normalized Difference Water Index (0.5239334879174021) and the NDVI (0.7524826395288574), respectively. These suggest healthier vegetation and better surface water content. Soil moisture levels are moderate with an",
+              "evidence_ids": [
+                1
+              ]
+            },
+            {
+              "report": "Giridih.txt",
+              "section": null,
+              "text": "**Water and Soil Conditions:** Improved conditions are noted in terms of water availability and vegetation health as indicated by the positive DPPD scores for the Normalized Difference Water Index (0.5239334879174021) and the NDVI (0.7524826395288574), respectively. These suggest healthier vegetation and better surface water content. Soil moisture levels are moderate with an",
+              "evidence_ids": [
+                1
+              ]
+            },
+            {
+              "report": "Giridih.txt",
+              "section": null,
+              "text": "**Water and Soil Conditions:** Improved conditions are noted in terms of water availability and vegetation health as indicated by the positive DPPD scores for the Normalized Difference Water Index (0.5239334879174021) and the NDVI (0.7524826395288574), respectively. These suggest healthier vegetation and better surface water content. Soil moisture levels are moderate with an",
+              "evidence_ids": [
+                1
+              ]
+            }
+          ],
+          "hit": 1,
+          "rr": 0.5,
+          "matched_evidence_ids": [
+            1
+          ]
+        },
+        "FAISS": {
+          "ms": 105.64403500029584,
+          "ranked": [
+            {
+              "report": "Bokaro.txt",
+              "section": null,
+              "text": "3. **Normalized Difference Water Index (NDWI)** and **Normalized Difference Vegetation Index (NDVI):** NDWI has a moderate positive DPPD score of 0.547, indicating better water content in the vegetation, necessary for healthy plant growth. NDVI has a high positive DPPD score of 0.993, suggesting a robustness in vegetation health which can be favorable for agrarian activities.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "4. **Normalized Difference Vegetation Index (NDVI)**: A score of 0.5870339377582242 is moderately positive, suggesting that while the vegetation is generally healthy, there might be areas or times of the year where this is not the case.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "4. **Normalized Difference Vegetation Index (NDVI):** Reaching a DPPD score of 1.0, this implies strong vegetation health and growth, signifying good crop productivity potential in the district.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Bokaro.txt",
+              "section": null,
+              "text": "3. **Normalized Difference Water Index (NDWI)** and **Normalized Difference Vegetation Index (NDVI):** NDWI has a moderate positive DPPD score of 0.547, indicating better water content in the vegetation, necessary for healthy plant growth. NDVI has a high positive DPPD score of 0.993, suggesting a robustness in vegetation health which can be favorable for agrarian activities.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Bokaro.txt",
+              "section": null,
+              "text": "3. **Normalized Difference Water Index (NDWI)** and **Normalized Difference Vegetation Index (NDVI):** NDWI has a moderate positive DPPD score of 0.547, indicating better water content in the vegetation, necessary for healthy plant growth. NDVI has a high positive DPPD score of 0.993, suggesting a robustness in vegetation health which can be favorable for agrarian activities.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "Hybrid": {
+          "ms": 124.98494200008281,
+          "ranked": [
+            {
+              "report": "Bokaro.txt",
+              "section": null,
+              "text": "3. **Normalized Difference Water Index (NDWI)** and **Normalized Difference Vegetation Index (NDVI):** NDWI has a moderate positive DPPD score of 0.547, indicating better water content in the vegetation, necessary for healthy plant growth. NDVI has a high positive DPPD score of 0.993, suggesting a robustness in vegetation health which can be favorable for agrarian activities.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Giridih.txt",
+              "section": null,
+              "text": "**Water and Soil Conditions:** Improved conditions are noted in terms of water availability and vegetation health as indicated by the positive DPPD scores for the Normalized Difference Water Index (0.5239334879174021) and the NDVI (0.7524826395288574), respectively. These suggest healthier vegetation and better surface water content. Soil moisture levels are moderate with an",
+              "evidence_ids": [
+                1
+              ]
+            },
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "4. **Normalized Difference Vegetation Index (NDVI)**: A score of 0.5870339377582242 is moderately positive, suggesting that while the vegetation is generally healthy, there might be areas or times of the year where this is not the case.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "4. **Normalized Difference Vegetation Index (NDVI):** Reaching a DPPD score of 1.0, this implies strong vegetation health and growth, signifying good crop productivity potential in the district.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Chatra.txt",
+              "section": "Insight for Climate Resilient Farming",
+              "text": "District: Chatra\nSection: Insight for Climate Resilient Farming\n\n3. **Crop Monitoring and Soil Improvements:** Use the positive NDVI as an indicator for plant health monitoring. Introduce organic matter and soil amendments to enhance water retention and counter the negative impacts on the Leaf Area Index.\n4. **Air Quality Management:** Address rising pollution by integrating barriers (such as tree lines) and exploring less pollution-sensitive crop varieties or timing agricultural practices to avoid peak pollution times.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 1,
+          "rr": 0.5,
+          "matched_evidence_ids": [
+            1
+          ]
+        },
+        "Hybrid + reranker": {
+          "ms": 400.5097190001834,
+          "ranked": [
+            {
+              "report": "Bokaro.txt",
+              "section": null,
+              "text": "3. **Normalized Difference Water Index (NDWI)** and **Normalized Difference Vegetation Index (NDVI):** NDWI has a moderate positive DPPD score of 0.547, indicating better water content in the vegetation, necessary for healthy plant growth. NDVI has a high positive DPPD score of 0.993, suggesting a robustness in vegetation health which can be favorable for agrarian activities.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Ramgarh.txt",
+              "section": null,
+              "text": "4. **Normalized Difference Vegetation Index (NDVI)**: A score of 0.5870339377582242 is moderately positive, suggesting that while the vegetation is generally healthy, there might be areas or times of the year where this is not the case.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Purbi Singhbhum.txt",
+              "section": null,
+              "text": "4. **Normalized Difference Vegetation Index (NDVI):** Reaching a DPPD score of 1.0, this implies strong vegetation health and growth, signifying good crop productivity potential in the district.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Giridih.txt",
+              "section": null,
+              "text": "**Water and Soil Conditions:** Improved conditions are noted in terms of water availability and vegetation health as indicated by the positive DPPD scores for the Normalized Difference Water Index (0.5239334879174021) and the NDVI (0.7524826395288574), respectively. These suggest healthier vegetation and better surface water content. Soil moisture levels are moderate with an",
+              "evidence_ids": [
+                1
+              ]
+            },
+            {
+              "report": "Chatra.txt",
+              "section": "Insight for Climate Resilient Farming",
+              "text": "District: Chatra\nSection: Insight for Climate Resilient Farming\n\n3. **Crop Monitoring and Soil Improvements:** Use the positive NDVI as an indicator for plant health monitoring. Introduce organic matter and soil amendments to enhance water retention and counter the negative impacts on the Leaf Area Index.\n4. **Air Quality Management:** Address rising pollution by integrating barriers (such as tree lines) and exploring less pollution-sensitive crop varieties or timing agricultural practices to avoid peak pollution times.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 1,
+          "rr": 0.25,
+          "matched_evidence_ids": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "query": "Across Jharkhand reports, what can a negative LAI score indicate?",
+      "evidence": [
+        {
+          "report": "Bokaro.txt",
+          "section": "Summary",
+          "quote": "reduction in green leaf density"
+        },
+        {
+          "report": "Chatra.txt",
+          "section": "Summary for Farmers in Jharkhand District",
+          "quote": "reduction in green leaf density"
+        },
+        {
+          "report": "Dhanbad.txt",
+          "section": "Summary",
+          "quote": "reduced vegetation density"
+        }
+      ],
+      "modes": {
+        "BM25": {
+          "ms": 5.728988000555546,
+          "ranked": [
+            {
+              "report": "Godda.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** With a negative DPPD score (-0.598), LAI is decreasing, suggesting less green leaf coverage. It may be beneficial to implement soil conservation practices and choose crop types with better canopy growth to improve photosynthesis efficiency.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Godda.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** With a negative DPPD score (-0.598), LAI is decreasing, suggesting less green leaf coverage. It may be beneficial to implement soil conservation practices and choose crop types with better canopy growth to improve photosynthesis efficiency.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Godda.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** With a negative DPPD score (-0.598), LAI is decreasing, suggesting less green leaf coverage. It may be beneficial to implement soil conservation practices and choose crop types with better canopy growth to improve photosynthesis efficiency.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Godda.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** With a negative DPPD score (-0.598), LAI is decreasing, suggesting less green leaf coverage. It may be beneficial to implement soil conservation practices and choose crop types with better canopy growth to improve photosynthesis efficiency.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Godda.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** With a negative DPPD score (-0.598), LAI is decreasing, suggesting less green leaf coverage. It may be beneficial to implement soil conservation practices and choose crop types with better canopy growth to improve photosynthesis efficiency.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "FAISS": {
+          "ms": 136.11813799980155,
+          "ranked": [
+            {
+              "report": "Bokaro.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** The negative DPPD score of -0.623 indicates a reduction in green leaf density, possibly due to vegetation stress or seasonal changes which could impact crop yields.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Bokaro.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** The negative DPPD score of -0.623 indicates a reduction in green leaf density, possibly due to vegetation stress or seasonal changes which could impact crop yields.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Bokaro.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** The negative DPPD score of -0.623 indicates a reduction in green leaf density, possibly due to vegetation stress or seasonal changes which could impact crop yields.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Bokaro.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** The negative DPPD score of -0.623 indicates a reduction in green leaf density, possibly due to vegetation stress or seasonal changes which could impact crop yields.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Bokaro.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** The negative DPPD score of -0.623 indicates a reduction in green leaf density, possibly due to vegetation stress or seasonal changes which could impact crop yields.",
+              "evidence_ids": [
+                0
+              ]
+            }
+          ],
+          "hit": 1,
+          "rr": 1.0,
+          "matched_evidence_ids": [
+            0
+          ]
+        },
+        "Hybrid": {
+          "ms": 135.80877099957434,
+          "ranked": [
+            {
+              "report": "Bokaro.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** The negative DPPD score of -0.623 indicates a reduction in green leaf density, possibly due to vegetation stress or seasonal changes which could impact crop yields.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Godda.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** With a negative DPPD score (-0.598), LAI is decreasing, suggesting less green leaf coverage. It may be beneficial to implement soil conservation practices and choose crop types with better canopy growth to improve photosynthesis efficiency.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 1,
+          "rr": 1.0,
+          "matched_evidence_ids": [
+            0
+          ]
+        },
+        "Hybrid + reranker": {
+          "ms": 211.95503399940208,
+          "ranked": [
+            {
+              "report": "Bokaro.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** The negative DPPD score of -0.623 indicates a reduction in green leaf density, possibly due to vegetation stress or seasonal changes which could impact crop yields.",
+              "evidence_ids": [
+                0
+              ]
+            },
+            {
+              "report": "Godda.txt",
+              "section": null,
+              "text": "2. **Leaf Area Index (LAI):** With a negative DPPD score (-0.598), LAI is decreasing, suggesting less green leaf coverage. It may be beneficial to implement soil conservation practices and choose crop types with better canopy growth to improve photosynthesis efficiency.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 1,
+          "rr": 1.0,
+          "matched_evidence_ids": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "query": "What will Dhanbad's rainfall be at noon tomorrow?",
+      "evidence": [],
+      "modes": {
+        "BM25": {
+          "ms": 5.717598000046564,
+          "ranked": [
+            {
+              "report": "Pakur.txt",
+              "section": null,
+              "text": "Adapting to these changes with the right mix of technology and traditional knowledge will be key in sustaining agricultural productivity in your district.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Pakur.txt",
+              "section": null,
+              "text": "Adapting to these changes with the right mix of technology and traditional knowledge will be key in sustaining agricultural productivity in your district.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Pakur.txt",
+              "section": null,
+              "text": "Adapting to these changes with the right mix of technology and traditional knowledge will be key in sustaining agricultural productivity in your district.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Pakur.txt",
+              "section": null,
+              "text": "Adapting to these changes with the right mix of technology and traditional knowledge will be key in sustaining agricultural productivity in your district.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Pakur.txt",
+              "section": null,
+              "text": "Adapting to these changes with the right mix of technology and traditional knowledge will be key in sustaining agricultural productivity in your district.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "FAISS": {
+          "ms": 124.68991599962465,
+          "ranked": [
+            {
+              "report": "Dhanbad.txt",
+              "section": "Summary",
+              "text": "District: Dhanbad\nSection: Summary\n\nParticulate Matter (PM2.5) is moderately elevated, with a Slope Score suggesting increasing levels, which might affect air quality and thus crop health. Soil moisture levels are around average, which could be supportive for agriculture if managed well. Nitrogen dioxide levels are increasing, as indicated by the maximum slope score, which might be linked to industrial activities or vehicular emissions affecting air quality.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Giridih.txt",
+              "section": null,
+              "text": "Soil moisture levels are moderate with an average value of 0.3583353315105779, supporting the adequate water availability for crops.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Hazaribagh.txt",
+              "section": null,
+              "text": "District: Hazaribagh\n\n. The air quality appears to be relatively good with a low Particulate Matter index and a moderate increase in Nitrogen Dioxide levels. The soil moisture mean at 0.4095 is adequate, potentially supporting crop growth.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Sahibganj.txt",
+              "section": "Summary",
+              "text": "District: Sahibganj\nSection: Summary\n\n. Soil moisture levels are quite favorable with a mean value of approximately 0.68, which is beneficial for agricultural activities.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Pashchimi Singhbhum.txt",
+              "section": "Summary",
+              "text": "District: Pashchimi Singhbhum\nSection: Summary\n\n- Average **Soil Moisture** levels are optimal, with a mean value of 1.0, ideal for agricultural activities.\n- **Particulate Matter (PM2.5)** and **Nitrogen Dioxide (NO2)** levels are relatively low but show increasing trends, which could be a concern if they continue to rise.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "Hybrid": {
+          "ms": 136.96442500076955,
+          "ranked": [
+            {
+              "report": "Pakur.txt",
+              "section": null,
+              "text": "Adapting to these changes with the right mix of technology and traditional knowledge will be key in sustaining agricultural productivity in your district.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Dhanbad.txt",
+              "section": "Summary",
+              "text": "District: Dhanbad\nSection: Summary\n\nParticulate Matter (PM2.5) is moderately elevated, with a Slope Score suggesting increasing levels, which might affect air quality and thus crop health. Soil moisture levels are around average, which could be supportive for agriculture if managed well. Nitrogen dioxide levels are increasing, as indicated by the maximum slope score, which might be linked to industrial activities or vehicular emissions affecting air quality.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Giridih.txt",
+              "section": null,
+              "text": "Soil moisture levels are moderate with an average value of 0.3583353315105779, supporting the adequate water availability for crops.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Hazaribagh.txt",
+              "section": null,
+              "text": "District: Hazaribagh\n\n. The air quality appears to be relatively good with a low Particulate Matter index and a moderate increase in Nitrogen Dioxide levels. The soil moisture mean at 0.4095 is adequate, potentially supporting crop growth.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Sahibganj.txt",
+              "section": "Summary",
+              "text": "District: Sahibganj\nSection: Summary\n\n. Soil moisture levels are quite favorable with a mean value of approximately 0.68, which is beneficial for agricultural activities.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "Hybrid + reranker": {
+          "ms": 413.2341250005993,
+          "ranked": [
+            {
+              "report": "Dhanbad.txt",
+              "section": "Summary",
+              "text": "District: Dhanbad\nSection: Summary\n\nParticulate Matter (PM2.5) is moderately elevated, with a Slope Score suggesting increasing levels, which might affect air quality and thus crop health. Soil moisture levels are around average, which could be supportive for agriculture if managed well. Nitrogen dioxide levels are increasing, as indicated by the maximum slope score, which might be linked to industrial activities or vehicular emissions affecting air quality.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Sahibganj.txt",
+              "section": "Summary",
+              "text": "District: Sahibganj\nSection: Summary\n\n. Soil moisture levels are quite favorable with a mean value of approximately 0.68, which is beneficial for agricultural activities.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Hazaribagh.txt",
+              "section": null,
+              "text": "District: Hazaribagh\n\n. The air quality appears to be relatively good with a low Particulate Matter index and a moderate increase in Nitrogen Dioxide levels. The soil moisture mean at 0.4095 is adequate, potentially supporting crop growth.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Pashchimi Singhbhum.txt",
+              "section": "Summary",
+              "text": "District: Pashchimi Singhbhum\nSection: Summary\n\n- Average **Soil Moisture** levels are optimal, with a mean value of 1.0, ideal for agricultural activities.\n- **Particulate Matter (PM2.5)** and **Nitrogen Dioxide (NO2)** levels are relatively low but show increasing trends, which could be a concern if they continue to rise.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Giridih.txt",
+              "section": null,
+              "text": "Soil moisture levels are moderate with an average value of 0.3583353315105779, supporting the adequate water availability for crops.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        }
+      }
+    },
+    {
+      "query": "What was the invoice number for Godda\u2019s most recent seed purchase?",
+      "evidence": [],
+      "modes": {
+        "BM25": {
+          "ms": 5.885361000764533,
+          "ranked": [
+            {
+              "report": "Dumka.txt",
+              "section": null,
+              "text": "**Summary for Farmers in {district}, Jharkhand:**\n\nThe Climate Resilient Agriculture analysis for {district}, Jharkhand suggests a few critical concerns and strengths based on the recent district climate data:",
+              "evidence_ids": []
+            },
+            {
+              "report": "Dumka.txt",
+              "section": null,
+              "text": "**Summary for Farmers in {district}, Jharkhand:**\n\nThe Climate Resilient Agriculture analysis for {district}, Jharkhand suggests a few critical concerns and strengths based on the recent district climate data:",
+              "evidence_ids": []
+            },
+            {
+              "report": "Dumka.txt",
+              "section": null,
+              "text": "**Summary for Farmers in {district}, Jharkhand:**\n\nThe Climate Resilient Agriculture analysis for {district}, Jharkhand suggests a few critical concerns and strengths based on the recent district climate data:",
+              "evidence_ids": []
+            },
+            {
+              "report": "Dumka.txt",
+              "section": null,
+              "text": "**Summary for Farmers in {district}, Jharkhand:**\n\nThe Climate Resilient Agriculture analysis for {district}, Jharkhand suggests a few critical concerns and strengths based on the recent district climate data:",
+              "evidence_ids": []
+            },
+            {
+              "report": "Dumka.txt",
+              "section": null,
+              "text": "**Summary for Farmers in {district}, Jharkhand:**\n\nThe Climate Resilient Agriculture analysis for {district}, Jharkhand suggests a few critical concerns and strengths based on the recent district climate data:",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "FAISS": {
+          "ms": 144.06365700051538,
+          "ranked": [
+            {
+              "report": "Godda.txt",
+              "section": "Insights",
+              "text": "District: Godda\nSection: Insights\n\n- **Adaptation to Cooling Temperatures:** With cooling trends in LST, Godda farmers should consider adjusting their crop calendars and exploring crop variants suitable for cooler temperatures.\n- **Improving Canopy Management:** Given the decrease in LAI, enhancing leaf coverage through better agronomic practices could increase the area's photosynthetic capacity and overall crop health.\n- **Water Resource Management:** The district's current stable water indication needs to be judiciously managed to prevent any stress during less favorable conditions.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Lohardaga.txt",
+              "section": null,
+              "text": "**Insights for Farmers:**",
+              "evidence_ids": []
+            },
+            {
+              "report": "Godda.txt",
+              "section": "Insights",
+              "text": "District: Godda\nSection: Insights\n\n- **Continued Monitoring:** Regular monitoring of NDVI and air quality will be essential to sustain and improve the current positive vegetation trend and manage pollution effectively.\nFarmers, agricultural advisors, and policymakers should coordinate to implement these strategies tailored to the district's climatic trends for sustainable and resilient agricultural practices.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Godda.txt",
+              "section": "Climate Resilience Strategies",
+              "text": "District: Godda\nSection: Climate Resilience Strategies\n\n3. **Normalized Difference Water Index (NDWI) and Soil Moisture:** A nearly neutral NDWI score (0.0066) and moderate soil moisture mean (0.255) show that water availability is relatively stable. Maintain or improve water management strategies like mulching, and consider rainwater harvesting to counter any unexpected dry spells.\n4. **Normalized Difference Vegetation Index (NDVI):** A positive DPPD score (0.368) indicates improving vegetation health. Enhance this positive trend by using fertilizers efficiently and adapting integrated pest management techniques to increase yields.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Godda.txt",
+              "section": "Climate Resilience Strategies",
+              "text": "District: Godda\nSection: Climate Resilience Strategies\n\n5. **Air Quality (PM2.5 and NO2):** Low particulate matter (index: 7) and a moderate increase in NO2 (slope score: 0.559) suggest reasonable air quality but watch for potential increases in NO2. Implement strategies to reduce exposure, such as planting tree barriers and monitoring wind patterns for spray applications.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "Hybrid": {
+          "ms": 147.62685699861322,
+          "ranked": [
+            {
+              "report": "Dumka.txt",
+              "section": null,
+              "text": "**Summary for Farmers in {district}, Jharkhand:**\n\nThe Climate Resilient Agriculture analysis for {district}, Jharkhand suggests a few critical concerns and strengths based on the recent district climate data:",
+              "evidence_ids": []
+            },
+            {
+              "report": "Godda.txt",
+              "section": "Insights",
+              "text": "District: Godda\nSection: Insights\n\n- **Adaptation to Cooling Temperatures:** With cooling trends in LST, Godda farmers should consider adjusting their crop calendars and exploring crop variants suitable for cooler temperatures.\n- **Improving Canopy Management:** Given the decrease in LAI, enhancing leaf coverage through better agronomic practices could increase the area's photosynthetic capacity and overall crop health.\n- **Water Resource Management:** The district's current stable water indication needs to be judiciously managed to prevent any stress during less favorable conditions.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Lohardaga.txt",
+              "section": null,
+              "text": "**Insights for Farmers:**",
+              "evidence_ids": []
+            },
+            {
+              "report": "Godda.txt",
+              "section": "Insights",
+              "text": "District: Godda\nSection: Insights\n\n- **Continued Monitoring:** Regular monitoring of NDVI and air quality will be essential to sustain and improve the current positive vegetation trend and manage pollution effectively.\nFarmers, agricultural advisors, and policymakers should coordinate to implement these strategies tailored to the district's climatic trends for sustainable and resilient agricultural practices.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Godda.txt",
+              "section": "Climate Resilience Strategies",
+              "text": "District: Godda\nSection: Climate Resilience Strategies\n\n3. **Normalized Difference Water Index (NDWI) and Soil Moisture:** A nearly neutral NDWI score (0.0066) and moderate soil moisture mean (0.255) show that water availability is relatively stable. Maintain or improve water management strategies like mulching, and consider rainwater harvesting to counter any unexpected dry spells.\n4. **Normalized Difference Vegetation Index (NDVI):** A positive DPPD score (0.368) indicates improving vegetation health. Enhance this positive trend by using fertilizers efficiently and adapting integrated pest management techniques to increase yields.",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        },
+        "Hybrid + reranker": {
+          "ms": 605.5614079978113,
+          "ranked": [
+            {
+              "report": "Godda.txt",
+              "section": "Climate Resilience Strategies",
+              "text": "District: Godda\nSection: Climate Resilience Strategies\n\n5. **Air Quality (PM2.5 and NO2):** Low particulate matter (index: 7) and a moderate increase in NO2 (slope score: 0.559) suggest reasonable air quality but watch for potential increases in NO2. Implement strategies to reduce exposure, such as planting tree barriers and monitoring wind patterns for spray applications.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Godda.txt",
+              "section": "Climate Resilience Strategies",
+              "text": "District: Godda\nSection: Climate Resilience Strategies\n\n3. **Normalized Difference Water Index (NDWI) and Soil Moisture:** A nearly neutral NDWI score (0.0066) and moderate soil moisture mean (0.255) show that water availability is relatively stable. Maintain or improve water management strategies like mulching, and consider rainwater harvesting to counter any unexpected dry spells.\n4. **Normalized Difference Vegetation Index (NDVI):** A positive DPPD score (0.368) indicates improving vegetation health. Enhance this positive trend by using fertilizers efficiently and adapting integrated pest management techniques to increase yields.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Godda.txt",
+              "section": "Insights",
+              "text": "District: Godda\nSection: Insights\n\n- **Adaptation to Cooling Temperatures:** With cooling trends in LST, Godda farmers should consider adjusting their crop calendars and exploring crop variants suitable for cooler temperatures.\n- **Improving Canopy Management:** Given the decrease in LAI, enhancing leaf coverage through better agronomic practices could increase the area's photosynthetic capacity and overall crop health.\n- **Water Resource Management:** The district's current stable water indication needs to be judiciously managed to prevent any stress during less favorable conditions.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Godda.txt",
+              "section": "Insights",
+              "text": "District: Godda\nSection: Insights\n\n- **Continued Monitoring:** Regular monitoring of NDVI and air quality will be essential to sustain and improve the current positive vegetation trend and manage pollution effectively.\nFarmers, agricultural advisors, and policymakers should coordinate to implement these strategies tailored to the district's climatic trends for sustainable and resilient agricultural practices.",
+              "evidence_ids": []
+            },
+            {
+              "report": "Lohardaga.txt",
+              "section": null,
+              "text": "**Insights for Farmers:**",
+              "evidence_ids": []
+            }
+          ],
+          "hit": 0,
+          "rr": 0,
+          "matched_evidence_ids": []
+        }
+      }
+    }
+  ]
+}

@@ -1,17 +1,15 @@
 # app.py
 import streamlit as st
-from src.qa_chain import create_chain  # your RAG pipeline
 from utils.supabase_client import supabase  # your Supabase client
 import uuid, threading
 from src.pipeline import run_pipeline
 
 
-# Load Retriever
 @st.cache_resource
-def load_retriever():
+def load_pipeline():
     return run_pipeline()
 
-retriever = load_retriever()
+rag_pipeline = load_pipeline()
 
 if "last_result" not in st.session_state:
     st.session_state.last_result = None
@@ -22,8 +20,6 @@ if "chat_history" not in st.session_state:
 if "feedback_given" not in st.session_state:
     st.session_state.feedback_given = False
 
-qa = create_chain(retriever, session_id=st.session_state.session_id)
-
 def save_feedback(entry):
     try:
         supabase.table("feedback").insert(entry).execute()
@@ -31,7 +27,7 @@ def save_feedback(entry):
     except Exception as e:
         print("Error saving feedback:", e)
 
-def handle_user_query(qa, user_input):
+def handle_user_query(rag_pipeline, user_input):
     smalltalk_responses = {
         "thanks": "You're welcome! Happy to help 🌱",
         "thank you": "Always here to support you 👍",
@@ -50,9 +46,7 @@ def handle_user_query(qa, user_input):
 
     if cleaned_input in smalltalk_responses:
         return smalltalk_responses[cleaned_input]
-    else:
-        response = qa.invoke({"question": user_input})
-        return response
+    return rag_pipeline(user_input)
 
 
 st.title("🌾 Agribot") 
@@ -61,14 +55,13 @@ st.title("🌾 Agribot")
 user_input = st.chat_input("Ask me something about crops, pests, or weather...")
 
 if user_input:
-    result = handle_user_query(qa, user_input)
-    # result = qa.invoke({"question": user_input})
-    if "answer" not in result:
+    result = handle_user_query(rag_pipeline, user_input)
+    if isinstance(result, str):
         answer = result  # smalltalk response
         sources = []
     else:
         answer = result["answer"]
-        sources = [doc.page_content[:200] for doc in result["source_documents"]]
+        sources = [source["excerpt"] for source in result["sources"]]
     print("Sources:", sources)
     # Store in session history
     st.session_state.chat_history.append({

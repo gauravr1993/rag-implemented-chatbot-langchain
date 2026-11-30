@@ -1,19 +1,31 @@
-import pytest
+from unittest import TestCase
+from unittest.mock import Mock, patch
+
 from fastapi.testclient import TestClient
-from unittest.mock import patch
+
 from src.main import app
 
-client = TestClient(app)
 
+class ChatEndpointTests(TestCase):
+    def test_chat_reuses_pipeline_across_requests(self):
+        pipeline = Mock(return_value={
+            "answer": "Example answer [Source 1].",
+            "sources": [{"excerpt": "Example source passage."}],
+        })
 
-@pytest.fixture(scope="module", autouse=True)
-def mock_models():
-    """Mock models to avoid the 'Models are not loaded yet!' error."""
-    with patch("app.dependencies.models", {"chat_model": "mock_model", "retriever": "mock_retriever"}):
-        yield
+        with patch("src.main.run_pipeline", return_value=pipeline) as initialize:
+            with TestClient(app) as client:
+                for query in ("First question", "Second question"):
+                    response = client.post("/chat/", json={"query": query})
+                    self.assertEqual(response.status_code, 200)
+                    self.assertEqual(response.json(), {
+                        "response": "Example answer [Source 1].",
+                        "sources": ["Example source passage."],
+                    })
 
+            initialize.assert_called_once_with()
 
-def test_chat_endpoint():
-    response = client.post("/chat/", json={"query": "Hello"})
-    assert response.status_code == 200
-    assert "response" in response.json()
+        self.assertEqual(
+            [call.args for call in pipeline.call_args_list],
+            [("First question",), ("Second question",)],
+        )

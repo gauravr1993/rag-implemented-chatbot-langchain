@@ -9,11 +9,13 @@ def generate_doc_id(doc):
 
 def filter_new_docs(docs, existing_ids):
     """Filter out documents that already exist in the vector store."""
+    existing_ids = set(existing_ids)
     new_docs = []
     for doc in docs:
         doc_id = generate_doc_id(doc)
         if doc_id not in existing_ids:
             doc.metadata["doc_id"] = doc_id
+            existing_ids.add(doc_id)
             new_docs.append(doc)
     return new_docs
 
