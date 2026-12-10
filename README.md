@@ -1,11 +1,6 @@
-# Purpose:
-
-Started with a basic RAG prototype, identified retrieval limitations through evaluation, built a document ingestion pipeline, introduced hybrid retrieval and reranking, added routing to prevent unnecessary retrieval for conversational queries, implemented source attribution and feedback, and then measured retrieval and generation quality independently.
-
-
 # 🌾 Agribot — Agricultural RAG Chatbot
 
-A production-grade Retrieval-Augmented Generation (RAG) chatbot built for farmers in Jharkhand, India. Agribot answers crop, pest, and agricultural queries grounded in district-level agricultural data using a hybrid retrieval pipeline.
+A Retrieval-Augmented Generation (RAG) chatbot built for farmers in Jharkhand, India. Agribot answers crop, pest, and agricultural queries grounded in district-level agricultural data using a hybrid retrieval pipeline.
 
 ---
 
@@ -15,18 +10,18 @@ A production-grade Retrieval-Augmented Generation (RAG) chatbot built for farmer
 User Query
     │
     ▼
-Input Validation + Prompt Injection Filter
+Query
     │
     ▼
 Hybrid Retriever
-    ├── FAISS (Dense) ──────── Semantic similarity via sentence-transformers
+    ├── Qdrant (Dense) ──────── Semantic similarity via sentence-transformers
     └── BM25 (Sparse) ──────── Keyword matching via rank_bm25
     │   Ensemble weights: [0.7, 0.3]
     ▼
-MMR Reranking (fetch_k=20 → k=5)
+Cross-encoder reranking (top 5)
     │
     ▼
-LLM (Llama 3.1 8B via Groq)
+LLM (openai/gpt-oss-120b via Groq)
     │
     ▼
 Response + Source Citations
@@ -37,37 +32,11 @@ User Feedback → Supabase
 
 ---
 
-## Evaluation Results
-
-### Retrieval Quality (Custom Eval Scripts)
-
-| Metric | Score |
-|--------|-------|
-| Precision@2 | 0.82 |
-| Recall@2 | 0.84 |
-| MRR | 0.85 |
-
-### End-to-End RAG Quality (RAGAS)
-
-| Metric | Score | What it measures |
-|--------|-------|-----------------|
-| Faithfulness | 0.72 | Is the answer grounded in retrieved context? |
-| Answer Relevancy | 0.80 | Does the answer address the question? |
-| Context Recall | 0.83 | Did retrieval find the right chunks? |
-| Context Precision | 0.79 | Are retrieved chunks actually useful? |
-
-**Notes:**
-- Faithfulness of 0.72 is expected for a quantised 8B model — the LLM occasionally adds general agricultural knowledge beyond the retrieved context. Mitigation: stricter prompt grounding and a larger model would improve this.
-- Answer relevancy of 0.80 confirms the hybrid retriever consistently surfaces relevant context.
-- All retrieval metrics at 0.85 validate the hybrid search approach over pure dense retrieval.
-
----
-
 ## Key Design Decisions
 
-### Why Hybrid Search (FAISS + BM25)?
+### Why Hybrid Search (Qdrant + BM25)?
 
-Dense retrieval (FAISS) fails on exact keyword queries — local crop names, specific disease terms, or district names that the embedding model hasn't seen frequently. Sparse retrieval (BM25) fails on semantic queries where the user paraphrases ("leaves turning yellow" vs "chlorosis"). Combining both with 0.7/0.3 weighting covers both failure modes.
+Dense retrieval (Qdrant) fails on exact keyword queries — local crop names, specific disease terms, or district names that the embedding model hasn't seen frequently. Sparse retrieval (BM25) fails on semantic queries where the user paraphrases ("leaves turning yellow" vs "chlorosis"). Combining both with 0.7/0.3 weighting covers both failure modes.
 
 ### Why MMR over Similarity Search?
 
@@ -77,22 +46,14 @@ Maximal Marginal Relevance (`fetch_k=20, k=5, lambda=0.7`) retrieves diverse chu
 
 Better semantic accuracy than `all-MiniLM-L6-v2` at the cost of slightly higher latency. Since agricultural queries require precise domain understanding (e.g. distinguishing between crop varieties), accuracy was prioritised over speed. A domain-fine-tuned embedding model on agricultural text would further improve retrieval quality.
 
-### Why Chunk Size 384?
+### How are reports chunked?
 
-Aligned with `all-mpnet-base-v2`'s maximum token limit (384 tokens). Larger chunks risk truncation during embedding which degrades vector quality. Overlap of 50 tokens preserves semantic continuity at chunk boundaries.
-
-### Why Session-Isolated Memory with TTL?
-
-`ConversationBufferWindowMemory` is created per `session_id` rather than shared across requests — preventing conversation history from leaking between users. A 1-hour TTL cleans up inactive sessions to prevent unbounded memory growth. For production scale, this would be replaced with Redis.
-
----
+Ingestion keeps the existing section-aware splitter. It splits long sections at 600 characters with a 50-character overlap and prefixes each passage with its district and section.
 
 ## Features
 
-- **Hybrid Retrieval** — FAISS (dense) + BM25 (sparse) with configurable ensemble weights
-- **Session Memory** — per-user conversation history with 1-hour TTL
-- **Document Deduplication** — MD5-based doc ID tracking prevents duplicate ingestion
-- **Prompt Injection Defence** — input sanitisation + output filtering + hardened system prompt
+- **Hybrid Retrieval** — Qdrant (dense) + BM25 (sparse) with configurable ensemble weights
+- **Document Deduplication** — Path-based UUIDs and SHA-256 hashes track new, changed, and deleted reports in SQLite
 - **User Feedback Loop** — thumbs up/down logged to Supabase for continuous improvement
 - **Dual Interface** — Streamlit UI for farmers, FastAPI for programmatic access
 - **Incremental Indexing** — add new documents without rebuilding the full vector store
@@ -106,15 +67,15 @@ Aligned with `all-mpnet-base-v2`'s maximum token limit (384 tokens). Larger chun
 
 | Layer | Technology |
 |-------|-----------|
-| LLM | Llama 3.1 8B (via Groq API) |
+| LLM | openai/gpt-oss-120b (via Groq API) |
 | Embeddings | sentence-transformers/all-mpnet-base-v2 |
-| Vector Store | FAISS (faiss-cpu) |
+| Vector Store | Qdrant (local disk) |
 | Sparse Retrieval | BM25 (rank_bm25) |
 | Framework | LangChain |
 | API | FastAPI + Uvicorn |
 | UI | Streamlit |
 | Feedback Store | Supabase (PostgreSQL) |
-| Evaluation | RAGAS + custom retrieval scripts |
+| Evaluation | Pytest golden retrieval benchmark and end-to-end evaluation |
 | Containerisation | Docker |
 
 ---
@@ -125,22 +86,20 @@ Aligned with `all-mpnet-base-v2`'s maximum token limit (384 tokens). Larger chun
 ├── src/
 │   ├── main.py              # FastAPI app, lifespan, middleware
 │   ├── api.py               # Chat endpoint
-│   ├── qa_chain.py          # LLM, retriever, memory, prompt
+│   ├── qa_chain.py          # LLM, hybrid retrieval, reranking
 │   ├── pipeline.py          # Orchestrates doc loading → retriever
-│   ├── vector_store.py      # FAISS create/load/update
-│   ├── document_loader.py   # PDF/TXT loading + chunking
+│   ├── vector_store.py      # Local Qdrant store and dense retrieval
+│   ├── ingest.py            # Incremental report synchronization
+│   ├── manifest.py          # SQLite manifest and path-based UUIDs
 │   ├── models.py            # Pydantic schemas
-│   ├── config.py            # Paths, model names, chunk config
-│   └── limiter.py           # Rate limiter (Nginx in production)
+│   └── config.py            # Data path and embedding model
 ├── utils/
-│   ├── documentIDUtils.py   # MD5 doc ID generation + deduplication
 │   └── supabase_client.py   # Supabase client
+├── evals/                   # Golden retrieval, metrics and ingestion tests
 ├── eval_scripts/
-│   └── retrievers/
-│       ├── precision.py     # Precision@k evaluation
-│       ├── recall.py        # Recall@k evaluation
-│       ├── mrr.py           # Mean Reciprocal Rank evaluation
-│       └── ragas_eval.py    # End-to-end RAG evaluation
+│   ├── compare_retrieval.py # Compare retrieval configurations
+│   ├── test_rag.py          # Evaluate generated answers
+│   └── retrievers/          # Reference datasets and legacy command entry points
 ├── tests/
 │   └── test_api.py          # API tests
 ├── data/
@@ -162,9 +121,6 @@ Aligned with `all-mpnet-base-v2`'s maximum token limit (384 tokens). Larger chun
 ### Setup
 
 ```bash
-# Clone the repo
-git clone https://github.com/yourusername/agribot
-cd agribot
 
 # Create virtual environment
 python -m venv venv
@@ -174,8 +130,7 @@ source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 
 # Set environment variables
-cp .env.example .env
-# Edit .env with your keys
+# Create .env with the environment variables listed below
 ```
 
 ### Environment Variables
@@ -183,8 +138,33 @@ cp .env.example .env
 ```env
 GROQ_API_KEY=your_groq_api_key
 SUPABASE_URL=your_supabase_url
-SUPABASE_KEY=your_supabase_key
+SUPABASE_PUBLISHABLE_KEY=your_publishable_key
 ```
+
+### Supabase ingestion history
+
+Run `sql/ingestion_audit.sql` in the Supabase SQL Editor. Configure
+`SUPABASE_URL` and the server-only `SUPABASE_SERVICE_ROLE_KEY` for the default audit table permissions.
+If the server key is absent, ingestion uses `SUPABASE_PUBLISHABLE_KEY`; the
+unsigned client needs SELECT, INSERT and UPDATE grants for the anon role,
+plus applicable policies when RLS is enabled.
+Feedback continues to use the publishable key. Each ingestion run queues its
+summary and changed or failed file events in the manifest database. At the end
+of a run, the uploader retries queued writes in order. Inspect
+`public.ingestion_runs` and `public.ingestion_events` in the Table Editor.
+A run interrupted before finalization has status `running` and no finish time.
+
+### Local ingestion and retrieval evaluation
+
+Run `make ingest` to synchronize UTF-8 text reports in `data/dicra` into
+`qdrant_data/` and `manifest.db`. A renamed file counts as a deletion and an
+addition. Keep these two state locations together when backing up the index.
+Local Qdrant permits one process to own the storage directory at a time.
+Stop the serving process before running a separate ingestion or evaluation job.
+
+Run `make eval` to ingest and execute the pytest retrieval benchmark. It uses
+the existing report-and-quote evidence labels, skips unanswerable cases for
+ranking metrics, and prints macro Precision@5, Recall@5 and MRR@5.
 
 ### Run
 
@@ -192,7 +172,7 @@ SUPABASE_KEY=your_supabase_key
 # FastAPI server
 uvicorn src.main:app --reload
 
-# Streamlit UI (separate terminal)
+# Alternative: Streamlit UI (stop the API first)
 streamlit run chat.py
 ```
 
@@ -227,32 +207,18 @@ curl -X POST "http://localhost:8000/chat/" \
 
 ## Evaluation
 
-### Run retrieval eval
-```bash
-cd eval_scripts/retrievers
-python precision.py
-python recall.py
-python mrr.py
-```
-
-### Run RAGAS eval
-```bash
-python eval_scripts/ragas_eval.py
-```
-
----
+Run the dense retrieval benchmark with `make eval`. Compare BM25, Qdrant,
+hybrid retrieval, and reranking on the current index with
+`python -m eval_scripts.compare_retrieval`. To evaluate generated answers,
+run `python -m eval_scripts.test_rag` (or add `--limit 3` for a smoke test).
 
 ## Known Limitations & Future Work
 
 | Limitation | Planned Fix |
 |-----------|-------------|
-| Faithfulness 0.72 — LLM adds knowledge beyond context | Larger model or fine-tuned smaller model |
-| In-memory session store | Replace with Redis for horizontal scaling |
-| FAISS single-node | Migrate to Pinecone/Weaviate for scale |
+| Qdrant single-node | Migrate to Pinecone/Weaviate for scale |
 | BM25 in-memory | Replace with Elasticsearch for large corpora |
-| Rate limiting at app level | Move to Nginx reverse proxy (production pattern) |
 | English only | Add Hindi/regional language support |
-| Static knowledge base | Async document ingestion pipeline (Celery/Kafka) |
 
 ---
 

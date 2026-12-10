@@ -1,6 +1,5 @@
-# app.py
 import streamlit as st
-from utils.supabase_client import supabase  # your Supabase client
+from utils.supabase_client import get_client
 import uuid, threading
 from src.pipeline import run_pipeline
 
@@ -22,7 +21,7 @@ if "feedback_given" not in st.session_state:
 
 def save_feedback(entry):
     try:
-        supabase.table("feedback").insert(entry).execute()
+        get_client().table("feedback").insert(entry).execute()
         print("Feedback saved to Supabase")
     except Exception as e:
         print("Error saving feedback:", e)

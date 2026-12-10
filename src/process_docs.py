@@ -2,37 +2,8 @@ import re
 from pathlib import Path
 
 from langchain_core.documents import Document
-from langchain_community.document_loaders import DirectoryLoader, TextLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-
-# ============================================================
-# 1. LOAD DOCUMENTS
-# ============================================================
-
-def load_documents(data_dir: str) -> list[Document]:
-    """
-    Load all .txt files from the data directory.
-    """
-
-    loader = DirectoryLoader(
-        data_dir,
-        glob="**/*.txt",
-        loader_cls=TextLoader,
-        loader_kwargs={"encoding": "utf-8"},
-        show_progress=True,
-    )
-
-    documents = loader.load()
-
-    print(f"Loaded documents: {len(documents)}")
-
-    return documents
-
-
-# ============================================================
-# 2. PREPROCESS DOCUMENTS
-# ============================================================
 
 def preprocess_documents(documents: list[Document]) -> list[Document]:
     """
@@ -307,34 +278,5 @@ def create_chunks(
             )
 
     print(f"Final chunks: {len(chunks)}")
-
-    return chunks
-
-
-# ============================================================
-# 5. COMPLETE PIPELINE
-# ============================================================
-
-def build_documents(
-    data_dir: str,
-    max_chunk_size: int = 600,
-    chunk_overlap: int = 50,
-) -> list[Document]:
-
-    # Step 1
-    documents = load_documents(data_dir)
-
-    # Step 2
-    documents = preprocess_documents(documents)
-
-    # Step 3
-    sections = split_into_sections(documents)
-
-    # Step 4
-    chunks = create_chunks(
-        sections,
-        max_chunk_size=max_chunk_size,
-        chunk_overlap=chunk_overlap,
-    )
 
     return chunks

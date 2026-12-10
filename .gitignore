@@ -176,3 +176,6 @@ cython_debug/
 vectorstore/
 .DS_Store
 data/
+/qdrant_data/
+/manifest.db*
+eval_scripts/results/

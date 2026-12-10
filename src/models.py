@@ -12,7 +12,3 @@ class ChatRequest(BaseModel):
         if len(v) > 1000:
             raise ValueError("Query is too long (max 1000 characters)")
         return v.strip()
-
-
-class ChatResponse(BaseModel):
-    response: str

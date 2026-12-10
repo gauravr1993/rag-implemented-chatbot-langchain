@@ -9,16 +9,13 @@ def run_pipeline(data_dir: str | Path | None = None) -> Callable[[str], dict]:
     from sentence_transformers import CrossEncoder
 
     from src.generate_answer import build_generation_chain, generate_answer
-    from src.process_docs import build_documents
-    from src.qa_chain import get_retriever, rerank_documents
+    from src.ingest import ingest
+    from src.vector_store import ROOT, load_vector_store
+    from src.qa_chain import build_hybrid_retriever, rerank_documents
 
-    if data_dir is None:
-        data_dir = Path(__file__).resolve().parent.parent / DATA_PATH
-    chunks = build_documents(str(data_dir), max_chunk_size=600, chunk_overlap=50)
-    if not chunks:
-        raise ValueError(f"No document chunks found in {data_dir}")
-
-    retriever = get_retriever(chunks)
+    store = load_vector_store()
+    ingest(store, data_dir or ROOT / DATA_PATH, ROOT / "manifest.db")
+    retriever = build_hybrid_retriever(store)
     reranker = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
     generation_chain = build_generation_chain()
 

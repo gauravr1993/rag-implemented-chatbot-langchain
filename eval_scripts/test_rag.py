@@ -9,6 +9,7 @@ from collections import Counter
 from pathlib import Path
 from statistics import mean
 
+from evals.generation import grade_answer
 from src.pipeline import run_pipeline
 
 
@@ -54,7 +55,17 @@ def semantic_scorer():
     return score
 
 
-def evaluate(ask, cases, report=None, *, k=5, scorer=None):
+def daily_quota_error(exc):
+    return getattr(exc, "status_code", None) == 429 and "tokens per day" in str(exc).lower()
+
+
+def resume_records(path):
+    with path.open(encoding="utf-8") as stream:
+        records = [json.loads(line) for line in stream if line.strip()]
+    return {(r["dataset"], r["query"], r["ground_truth"]): r for r in records if "answer" in r}
+
+
+def evaluate(ask, cases, report=None, *, k=5, scorer=None, judge=None, previous=None):
     if not 1 <= k <= 5:
         raise ValueError("k must be between 1 and the pipeline cutoff of 5")
     if scorer is None:
@@ -65,14 +76,39 @@ def evaluate(ask, cases, report=None, *, k=5, scorer=None):
     scores = []
     valid_count = 0
     failures = 0
+    judge_failures = 0
+    abstentions = 0
+    generation_scores = {name: [] for name in ("faithfulness", "answer_relevance", "answer_correctness")}
+    pending = []
+    records = previous or {}
     for dataset, row in cases:
+        cached = records.get((dataset, row["query"], row["ground_truth"]))
+        if cached and cached.get("k") == k and (judge is None or "generation" in cached):
+            write_result(cached, report)
+            scores.append(cached["token_f1"])
+            precision_scores.append(cached["precision_at_k"])
+            reciprocal_ranks.append(cached["reciprocal_rank_at_k"])
+            reference_hits.append(cached["reference_recall_at_k"])
+            valid_count += cached["citations_valid"]
+            if judge is not None:
+                abstentions += bool(cached["generation"].get("abstained"))
+                for metric, values in generation_scores.items():
+                    value = cached["generation"][metric]
+                    if value is not None:
+                        values.append(value)
+        else:
+            pending.append((dataset, row))
+    reused = len(scores)
+    stopped = False
+    for dataset, row in pending:
+        result = None
         try:
             result = ask(row["query"])
             answer = result["answer"]
             if not answer.strip():
                 raise ValueError("empty answer")
             source_ids = {source["source_id"] for source in result["sources"]}
-            citations = {int(i) for i in re.findall(r"\[Source (\d+)\]", answer)}
+            citations = {int(left or right) for left, right in re.findall(r"(?:\[Source\s+(\d+)\]|【Source\s+(\d+)】)", answer)}
             valid = bool(citations) and citations <= source_ids
             score = token_f1(answer, row["ground_truth"])
             passages = [source["content"] for source in result["sources"][:k]]
@@ -87,22 +123,48 @@ def evaluate(ask, cases, report=None, *, k=5, scorer=None):
             reciprocal_ranks.append(reciprocal_rank)
             scores.append(score)
             valid_count += valid
-            record = dict(dataset=dataset, **row, answer=answer, token_f1=score,
+            record = dict(dataset=dataset, **row, answer=answer, sources=result["sources"], token_f1=score,
                           citations_valid=valid, k=k, precision_at_k=precision,
                           reference_recall_at_k=recall, reciprocal_rank_at_k=reciprocal_rank,
                           passage_similarities=similarities)
         except Exception as exc:
+            stopped = daily_quota_error(exc)
             failures += 1
             record = dict(dataset=dataset, query=row["query"], error=str(exc))
+            if result is not None and "sources" in result:
+                record["sources"] = result["sources"]
+        else:
+            if judge is not None:
+                try:
+                    grades = grade_answer(judge, row["query"], answer, row["ground_truth"], result["sources"])
+                    record["generation"] = grades
+                    abstentions += grades["abstained"]
+                    for metric, values in generation_scores.items():
+                        if grades[metric] is not None:
+                            values.append(grades[metric])
+                except Exception as exc:
+                    stopped = daily_quota_error(exc)
+                    judge_failures += 1
+                    record["generation_error"] = str(exc)
         write_result(record, report)
-    write_result(dict(k=k, relevance_model="all-mpnet-base-v2", similarity_threshold=0.7,
+        if stopped:
+            break
+    generation_summary = {}
+    if judge is not None:
+        generation_summary = dict(judge_model=judge.model_name, judge_failures=judge_failures,
+                                  judge_reported_abstentions=abstentions)
+        for metric, values in generation_scores.items():
+            generation_summary[f"mean_{metric}"] = mean(values) if values else None
+            generation_summary[f"{metric}_count"] = len(values)
+    write_result(dict(**generation_summary, k=k, relevance_model="all-mpnet-base-v2", similarity_threshold=0.7,
                       mean_precision_at_k=mean(precision_scores) if scores else None,
                       mean_reference_recall_at_k=mean(reference_hits) if scores else None,
                       mrr_at_k=mean(reciprocal_ranks) if scores else None,
-                      completed=len(scores), failed=failures,
+                      completed=len(scores), failed=failures, reused=reused, stopped_on_quota=stopped,
+                      unattempted=len(pending) + reused - len(scores) - failures,
                       mean_token_f1=mean(scores) if scores else None,
                       valid_citation_rate=valid_count / len(scores) if scores else None), report)
-    return failures
+    return failures + judge_failures
 
 
 def main():
@@ -111,6 +173,9 @@ def main():
     parser.add_argument("--limit", type=int, help="Maximum total queries to evaluate")
     parser.add_argument("--k", type=int, choices=range(1, 6), default=5,
                         help="Evaluate the first K reranked passages (default 5)")
+    parser.add_argument("--judge", action="store_true",
+                        help="Grade faithfulness, relevance, and correctness with one extra Groq call per answer")
+    parser.add_argument("--resume", type=Path, help="Reuse completed cases from a compatible JSONL report")
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
@@ -118,14 +183,19 @@ def main():
     cases = list(load_cases(paths))[:args.limit]
     if not cases:
         parser.error("No evaluation cases found")
+    previous = resume_records(args.resume) if args.resume else None
     ask = run_pipeline()
+    judge = None
+    if args.judge:
+        from src.qa_chain import get_llm
+        judge = get_llm()
     directory = Path(__file__).resolve().with_name("results")
     directory.mkdir(exist_ok=True)
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
     with NamedTemporaryFile(mode="w", encoding="utf-8", dir=directory,
                             prefix=f"rag_{timestamp}_", suffix=".jsonl", delete=False) as report:
         print(f"Evaluation report: {report.name}", file=sys.stderr)
-        return int(bool(evaluate(ask, cases, report, k=args.k)))
+        return int(bool(evaluate(ask, cases, report, k=args.k, judge=judge, previous=previous)))
 
 
 if __name__ == "__main__":

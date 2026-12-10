@@ -1,70 +1,71 @@
-import os
-import shutil
+from functools import cached_property
 from pathlib import Path
-from tempfile import mkdtemp
+from weakref import finalize
 
-from filelock import FileLock
-from langchain_community.embeddings import HuggingFaceEmbeddings
-from langchain_community.vectorstores import FAISS
+import numpy as np
+from langchain_core.documents import Document
+from langchain_core.retrievers import BaseRetriever
+from langchain_core.vectorstores.utils import maximal_marginal_relevance
+from qdrant_client import QdrantClient, models
+from sentence_transformers import SentenceTransformer
 
-from src.config import EMBEDDING_MODEL, VECTORSTORE_PATH
-from utils.documentIDUtils import filter_new_docs, generate_doc_id
+from src.config import EMBEDDING_MODEL
 
-
-def indexed_documents(store):
-    return [store.docstore.search(key) for key in store.index_to_docstore_id.values()]
-
-
-def _index_root():
-    return Path(__file__).resolve().parent.parent / VECTORSTORE_PATH
+ROOT = Path(__file__).resolve().parent.parent
+COLLECTION = "reports"
 
 
-def _load(root, embeddings):
-    pointer = root / "CURRENT"
-    directory = root / pointer.read_text().strip() if pointer.exists() else root
-    if pointer.exists() or (directory / "index.faiss").exists():
-        return FAISS.load_local(directory, embeddings, allow_dangerous_deserialization=True)
-    return None
+class Store:
+    def __init__(self, path):
+        self.client = QdrantClient(path=str(path))
+        # Release the local storage lock while Python can still import portalocker.
+        self._cleanup = finalize(self, self.client.close)
+
+    def close(self):
+        self._cleanup()
+
+    @cached_property
+    def encoder(self):
+        return SentenceTransformer(EMBEDDING_MODEL)
+
+    def documents(self):
+        offset = None
+        while True:
+            points, offset = self.client.scroll(COLLECTION, offset=offset, limit=256)
+            for point in points:
+                yield as_document(point)
+            if offset is None:
+                break
+
+    def remove(self, doc_id):
+        selector = models.Filter(must=[models.FieldCondition(
+            key="doc_id", match=models.MatchValue(value=doc_id)
+        )])
+        self.client.delete(COLLECTION, points_selector=selector, wait=True)
+
+
+def as_document(point):
+    payload = dict(point.payload)
+    return Document(page_content=payload.pop("text"), metadata=payload)
+
+
+class DenseRetriever(BaseRetriever):
+    store: Store
+    use_mmr: bool = True
+    fetch_limit: int = 20
+
+    def _get_relevant_documents(self, query, *, run_manager):
+        vector = self.store.encoder.encode(query)
+        points = self.store.client.query_points(
+            COLLECTION, query=vector.tolist(), limit=self.fetch_limit, with_vectors=self.use_mmr
+        ).points
+        if not self.use_mmr:
+            return [as_document(point) for point in points[:10]]
+        order = maximal_marginal_relevance(
+            np.asarray(vector), [point.vector for point in points], lambda_mult=0.7, k=10
+        )
+        return [as_document(points[i]) for i in order]
 
 
 def load_vector_store():
-    root = _index_root()
-    root.mkdir(parents=True, exist_ok=True)
-    embeddings = HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL)
-    with FileLock(root / ".ingest.lock"):
-        return _load(root, embeddings)
-
-
-def update_vector_store(new_docs):
-    """Append unseen chunk content and publish both FAISS files together."""
-    root = _index_root()
-    root.mkdir(parents=True, exist_ok=True)
-    embeddings = HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL)
-    with FileLock(root / ".ingest.lock"):
-        store = _load(root, embeddings)
-        existing = indexed_documents(store) if store is not None else []
-        pending = filter_new_docs(new_docs, {generate_doc_id(doc) for doc in existing})
-        if not pending:
-            if store is None:
-                raise ValueError("Cannot initialize an empty vector store")
-            return store
-
-        if store is None:
-            store = FAISS.from_documents(pending, embeddings)
-        else:
-            store.add_documents(pending)
-
-        pointer = root / "CURRENT"
-        previous = pointer.read_text().strip() if pointer.exists() else None
-        snapshot = Path(mkdtemp(prefix="snapshot-", dir=root))
-        try:
-            store.save_local(snapshot)
-            temporary = root / "CURRENT.tmp"
-            temporary.write_text(snapshot.name)
-            os.replace(temporary, pointer)
-        except Exception:
-            shutil.rmtree(snapshot)
-            raise
-        if previous and previous.startswith("snapshot-") and Path(previous).name == previous:
-            shutil.rmtree(root / previous, ignore_errors=True)
-        return store
+    return Store(ROOT / "qdrant_data")

@@ -1,0 +1,702 @@
+[
+  {
+    "query": "Which district in Jharkhand has shown a significant decrease in Land Surface Temperature, and what could be its impact on agriculture?",
+    "evidence": [
+      {
+        "report": "Bokaro.txt",
+        "section": "Summary",
+        "quote": "cooler surface temperatures which may influence growing seasons"
+      }
+    ]
+  },
+  {
+    "query": "What does a negative DPPD score for Leaf Area Index (LAI) indicate for Jharkhand districts?",
+    "evidence": [
+      {
+        "report": "Bokaro.txt",
+        "section": "Summary",
+        "quote": "reduction in green leaf density"
+      },
+      {
+        "report": "Chatra.txt",
+        "section": "Summary for Farmers in Jharkhand District",
+        "quote": "reduction in green leaf density"
+      }
+    ]
+  },
+  {
+    "query": "How are improvements in NDVI interpreted in the district summaries?",
+    "evidence": [
+      {
+        "report": "Chatra.txt",
+        "section": "Summary for Farmers in Jharkhand District",
+        "quote": "signals healthy vegetation and effective photosynthesis"
+      }
+    ]
+  },
+  {
+    "query": "What risks do increasing Nitrogen Dioxide (NO2) levels pose to crops in these districts?",
+    "evidence": [
+      {
+        "report": "Bokaro.txt",
+        "section": "Summary",
+        "quote": "harmful to both human health and sensitive crops"
+      }
+    ]
+  },
+  {
+    "query": "Suggest water management strategies for districts with moderate or declining soil moisture.",
+    "evidence": [
+      {
+        "report": "Pakur.txt",
+        "section": "Insight",
+        "quote": "drip irrigation to efficiently manage the moderate soil moisture levels"
+      }
+    ]
+  },
+  {
+    "query": "Which indices indicate favorable conditions for robust vegetation health?",
+    "evidence": [
+      {
+        "report": "Bokaro.txt",
+        "section": "Summary",
+        "quote": "NDVI has a high positive DPPD score"
+      },
+      {
+        "report": "Deoghar.txt",
+        "section": "Summary",
+        "quote": "better water content in vegetation and healthier plants"
+      }
+    ]
+  },
+  {
+    "query": "What practices are suggested for districts with declining LAI but high NDVI?",
+    "evidence": [
+      {
+        "report": "Gumla.txt",
+        "section": "Insights for Farmers",
+        "quote": "continue to monitor crop health regularly and adjust farming practices accordingly"
+      }
+    ]
+  },
+  {
+    "query": "How does particulate matter (PM2.5) trend affect farming recommendations?",
+    "evidence": [
+      {
+        "report": "Dhanbad.txt",
+        "section": "Insights for Farmers",
+        "quote": "cover crops or barriers and incorporating practices that reduce dust"
+      }
+    ]
+  },
+  {
+    "query": "What is the significance of a positive NDWI score in the summaries?",
+    "evidence": [
+      {
+        "report": "Bokaro.txt",
+        "section": "Summary",
+        "quote": "better water content in the vegetation"
+      }
+    ]
+  },
+  {
+    "query": "Give examples of climate-resilient farming techniques advised in these summaries.",
+    "evidence": [
+      {
+        "report": "Hazaribagh.txt",
+        "section": "Summary",
+        "quote": "strategies that enhance green cover"
+      },
+      {
+        "report": "Chatra.txt",
+        "section": "Insight for Climate Resilient Farming",
+        "quote": "Consider drip irrigation or scheduling irrigation"
+      }
+    ]
+  },
+  {
+    "query": "How should farmers adapt their crop choices according to cooling temperature trends?",
+    "evidence": [
+      {
+        "report": "Godda.txt",
+        "section": "Climate Resilience Strategies",
+        "quote": "planting varieties that are tolerant to cooler climates"
+      }
+    ]
+  },
+  {
+    "query": "Why is air quality monitoring important according to the district summaries?",
+    "evidence": [
+      {
+        "report": "Hazaribagh.txt",
+        "section": "Summary",
+        "quote": "understand air quality and its impact on crop health"
+      }
+    ]
+  },
+  {
+    "query": "What are common recommendations for districts with moderate soil moisture?",
+    "evidence": [
+      {
+        "report": "Deoghar.txt",
+        "section": "Insights for Farmers",
+        "quote": "optimize use of moderate soil moisture levels"
+      }
+    ]
+  },
+  {
+    "query": "List some ways to manage vegetation stress indicated by declining LAI.",
+    "evidence": [
+      {
+        "report": "Deoghar.txt",
+        "section": "Insights for Farmers",
+        "quote": "mulching and cover crops can reduce soil moisture loss"
+      }
+    ]
+  },
+  {
+    "query": "Which physical barriers are suggested for air pollution management in the districts?",
+    "evidence": [
+      {
+        "report": "Chatra.txt",
+        "section": "Insight for Climate Resilient Farming",
+        "quote": "barriers (such as tree lines)"
+      },
+      {
+        "report": "Deoghar.txt",
+        "section": "Insights for Farmers",
+        "quote": "buffer zones with tall trees"
+      }
+    ]
+  },
+  {
+    "query": "What role does regular soil and water testing play in the provided advice?",
+    "evidence": [
+      {
+        "report": "Deoghar.txt",
+        "section": "Insights for Farmers",
+        "quote": "timely application of fertilizers and water"
+      }
+    ]
+  },
+  {
+    "query": "How should farmers address both positive NDVI and declining NDWI?",
+    "evidence": [
+      {
+        "report": "Chatra.txt",
+        "section": "Insight for Climate Resilient Farming",
+        "quote": "improving irrigation efficiency and water conservation practices"
+      },
+      {
+        "report": "Chatra.txt",
+        "section": "Insight for Climate Resilient Farming",
+        "quote": "positive NDVI as an indicator for plant health monitoring"
+      }
+    ]
+  },
+  {
+    "query": "Why is crop diversification recommended based on the district data?",
+    "evidence": [
+      {
+        "report": "Ranchi.txt",
+        "section": "Insights for Farmers",
+        "quote": "reduce risks associated with climate variability"
+      }
+    ]
+  },
+  {
+    "query": "What technologies are suggested for monitoring and improving agricultural outcomes?",
+    "evidence": [
+      {
+        "report": "Ranchi.txt",
+        "section": "Insights for Farmers",
+        "quote": "weather forecasts, satellite data, and local agricultural advisories"
+      }
+    ]
+  },
+  {
+    "query": "Summarize the role of NDVI in guiding farmer recommendations across districts.",
+    "evidence": [
+      {
+        "report": "Chatra.txt",
+        "section": "Insight for Climate Resilient Farming",
+        "quote": "positive NDVI as an indicator for plant health monitoring"
+      },
+      {
+        "report": "Dhanbad.txt",
+        "section": "Insights for Farmers",
+        "quote": "Utilizing NDVI data can help in monitoring vegetation health"
+      }
+    ]
+  },
+  {
+    "query": "What is the recent temperature trend in Dhanbad?",
+    "evidence": [
+      {
+        "report": "Dhanbad.txt",
+        "section": "Summary",
+        "quote": "cooling trend and reduced vegetation density"
+      }
+    ]
+  },
+  {
+    "query": "How is the air quality changing in Dhanbad?",
+    "evidence": [
+      {
+        "report": "Dhanbad.txt",
+        "section": "Summary",
+        "quote": "moderately elevated, with a Slope Score suggesting increasing levels"
+      }
+    ]
+  },
+  {
+    "query": "What does the nitrogen dioxide level suggest for Dhanbad?",
+    "evidence": [
+      {
+        "report": "Dhanbad.txt",
+        "section": "Summary",
+        "quote": "linked to industrial activities or vehicular emissions"
+      }
+    ]
+  },
+  {
+    "query": "What does the leaf area index say about crop growth in Dhanbad?",
+    "evidence": [
+      {
+        "report": "Dhanbad.txt",
+        "section": "Insights for Farmers",
+        "quote": "some crops are under stress"
+      }
+    ]
+  },
+  {
+    "query": "How is the soil moisture condition in Dhanbad?",
+    "evidence": [
+      {
+        "report": "Dhanbad.txt",
+        "section": "Summary",
+        "quote": "Soil moisture levels are around average"
+      }
+    ]
+  },
+  {
+    "query": "What is the recent temperature trend in Chatra?",
+    "evidence": [
+      {
+        "report": "Chatra.txt",
+        "section": "Summary for Farmers in Jharkhand District",
+        "quote": "decreasing trend in temperature"
+      }
+    ]
+  },
+  {
+    "query": "How healthy is the vegetation in Chatra?",
+    "evidence": [
+      {
+        "report": "Chatra.txt",
+        "section": "Summary for Farmers in Jharkhand District",
+        "quote": "signals healthy vegetation and effective photosynthesis"
+      }
+    ]
+  },
+  {
+    "query": "What does the water index indicate for Chatra?",
+    "evidence": [
+      {
+        "report": "Chatra.txt",
+        "section": "Summary for Farmers in Jharkhand District",
+        "quote": "decreasing water content in the vegetation cover"
+      }
+    ]
+  },
+  {
+    "query": "How is the air quality changing in Chatra?",
+    "evidence": [
+      {
+        "report": "Chatra.txt",
+        "section": "Summary for Farmers in Jharkhand District",
+        "quote": "Increasing air pollutants"
+      }
+    ]
+  },
+  {
+    "query": "What does the nitrogen dioxide level suggest for Chatra?",
+    "evidence": [
+      {
+        "report": "Chatra.txt",
+        "section": "Summary for Farmers in Jharkhand District",
+        "quote": "positive index score for NO2"
+      }
+    ]
+  },
+  {
+    "query": "What does the leaf area index say about crop growth in Chatra?",
+    "evidence": [
+      {
+        "report": "Chatra.txt",
+        "section": "Summary for Farmers in Jharkhand District",
+        "quote": "reduction in green leaf density"
+      }
+    ]
+  },
+  {
+    "query": "What is the recent temperature trend in Gumla?",
+    "evidence": [
+      {
+        "report": "Gumla.txt",
+        "section": "Key Climate Data Points",
+        "quote": "indicating a trend of cooling"
+      }
+    ]
+  },
+  {
+    "query": "What does the nitrogen dioxide level suggest for Gumla?",
+    "evidence": [
+      {
+        "report": "Gumla.txt",
+        "section": "Key Climate Data Points",
+        "quote": "future concern for air quality impacting plant and human health"
+      }
+    ]
+  },
+  {
+    "query": "What does the leaf area index say about crop growth in Gumla?",
+    "evidence": [
+      {
+        "report": "Gumla.txt",
+        "section": "Key Climate Data Points",
+        "quote": "reduction in the amount of leaf material per area"
+      }
+    ]
+  },
+  {
+    "query": "What is the recent temperature trend in Hazaribagh?",
+    "evidence": [
+      {
+        "report": "Hazaribagh.txt",
+        "section": "Summary",
+        "quote": "trend of decreasing Land Surface Temperature"
+      }
+    ]
+  },
+  {
+    "query": "What does the water index indicate for Hazaribagh?",
+    "evidence": [
+      {
+        "report": "Hazaribagh.txt",
+        "section": "Summary",
+        "quote": "positive shift towards better water retention"
+      }
+    ]
+  },
+  {
+    "query": "What does the leaf area index say about crop growth in Hazaribagh?",
+    "evidence": [
+      {
+        "report": "Hazaribagh.txt",
+        "section": "Summary",
+        "quote": "need to adopt strategies that enhance green cover"
+      }
+    ]
+  },
+  {
+    "query": "What is the recent temperature trend in Godda?",
+    "evidence": [
+      {
+        "report": "Godda.txt",
+        "section": "Climate Resilience Strategies",
+        "quote": "cooler temperatures that could affect the growth period"
+      }
+    ]
+  },
+  {
+    "query": "How healthy is the vegetation in Godda?",
+    "evidence": [
+      {
+        "report": "Godda.txt",
+        "section": "Climate Resilience Strategies",
+        "quote": "indicates improving vegetation health"
+      }
+    ]
+  },
+  {
+    "query": "What does the water index indicate for Godda?",
+    "evidence": [
+      {
+        "report": "Godda.txt",
+        "section": "Climate Resilience Strategies",
+        "quote": "water availability is relatively stable"
+      }
+    ]
+  },
+  {
+    "query": "What does the leaf area index say about crop growth in Godda?",
+    "evidence": [
+      {
+        "report": "Godda.txt",
+        "section": "Climate Resilience Strategies",
+        "quote": "less green leaf coverage"
+      }
+    ]
+  },
+  {
+    "query": "What is the recent temperature trend in Bokaro?",
+    "evidence": [
+      {
+        "report": "Bokaro.txt",
+        "section": "Summary",
+        "quote": "cooler surface temperatures"
+      }
+    ]
+  },
+  {
+    "query": "How healthy is the vegetation in Bokaro?",
+    "evidence": [
+      {
+        "report": "Bokaro.txt",
+        "section": "Summary",
+        "quote": "robustness in vegetation health"
+      }
+    ]
+  },
+  {
+    "query": "What does the water index indicate for Bokaro?",
+    "evidence": [
+      {
+        "report": "Bokaro.txt",
+        "section": "Summary",
+        "quote": "better water content in the vegetation"
+      }
+    ]
+  },
+  {
+    "query": "How is the air quality changing in Bokaro?",
+    "evidence": [
+      {
+        "report": "Bokaro.txt",
+        "section": "Summary",
+        "quote": "Low PM2.5 levels"
+      }
+    ]
+  },
+  {
+    "query": "What does the nitrogen dioxide level suggest for Bokaro?",
+    "evidence": [
+      {
+        "report": "Bokaro.txt",
+        "section": "Summary",
+        "quote": "increase in NO2 levels"
+      }
+    ]
+  },
+  {
+    "query": "What does the leaf area index say about crop growth in Bokaro?",
+    "evidence": [
+      {
+        "report": "Bokaro.txt",
+        "section": "Summary",
+        "quote": "reduction in green leaf density"
+      }
+    ]
+  },
+  {
+    "query": "What is the recent temperature trend in Garhwa?",
+    "evidence": [
+      {
+        "report": "Garhwa.txt",
+        "section": "Summary",
+        "quote": "suggesting cooler temperatures"
+      }
+    ]
+  },
+  {
+    "query": "How healthy is the vegetation in Garhwa?",
+    "evidence": [
+      {
+        "report": "Garhwa.txt",
+        "section": "Summary",
+        "quote": "adequate surface water and healthy vegetation"
+      }
+    ]
+  },
+  {
+    "query": "What does the water index indicate for Garhwa?",
+    "evidence": [
+      {
+        "report": "Garhwa.txt",
+        "section": "Summary",
+        "quote": "adequate surface water and healthy vegetation"
+      }
+    ]
+  },
+  {
+    "query": "How is the air quality changing in Garhwa?",
+    "evidence": [
+      {
+        "report": "Garhwa.txt",
+        "section": "Summary",
+        "quote": "decreasing air pollution over time"
+      }
+    ]
+  },
+  {
+    "query": "What does the nitrogen dioxide level suggest for Garhwa?",
+    "evidence": [
+      {
+        "report": "Garhwa.txt",
+        "section": "Summary",
+        "quote": "significant increasing trend"
+      }
+    ]
+  },
+  {
+    "query": "What does the leaf area index say about crop growth in Garhwa?",
+    "evidence": [
+      {
+        "report": "Garhwa.txt",
+        "section": "Summary",
+        "quote": "less dense vegetation than average"
+      }
+    ]
+  },
+  {
+    "query": "What is the recent temperature trend in Dumka?",
+    "evidence": [
+      {
+        "report": "Dumka.txt",
+        "section": "Summary for Farmers in Dumka, Jharkhand",
+        "quote": "indicating a decline in temperatures"
+      }
+    ]
+  },
+  {
+    "query": "What does the water index indicate for Dumka?",
+    "evidence": [
+      {
+        "report": "Dumka.txt",
+        "section": "Summary for Farmers in Dumka, Jharkhand",
+        "quote": "decreased vegetation density and available surface water"
+      }
+    ]
+  },
+  {
+    "query": "What does the leaf area index say about crop growth in Dumka?",
+    "evidence": [
+      {
+        "report": "Dumka.txt",
+        "section": "Summary for Farmers in Dumka, Jharkhand",
+        "quote": "decreased vegetation density and available surface water"
+      }
+    ]
+  },
+  {
+    "query": "What is the recent temperature trend in Deoghar?",
+    "evidence": [
+      {
+        "report": "Deoghar.txt",
+        "section": "Summary",
+        "quote": "suggests a cooling trend"
+      }
+    ]
+  },
+  {
+    "query": "How healthy is the vegetation in Deoghar?",
+    "evidence": [
+      {
+        "report": "Deoghar.txt",
+        "section": "Summary",
+        "quote": "healthier plants, respectively"
+      }
+    ]
+  },
+  {
+    "query": "What does the water index indicate for Deoghar?",
+    "evidence": [
+      {
+        "report": "Deoghar.txt",
+        "section": "Summary",
+        "quote": "better water content in vegetation"
+      }
+    ]
+  },
+  {
+    "query": "How is the air quality changing in Deoghar?",
+    "evidence": [
+      {
+        "report": "Deoghar.txt",
+        "section": "Summary",
+        "quote": "are increasing, as indicated by their slope scores"
+      }
+    ]
+  },
+  {
+    "query": "What does the nitrogen dioxide level suggest for Deoghar?",
+    "evidence": [
+      {
+        "report": "Deoghar.txt",
+        "section": "Summary",
+        "quote": "nitrogen dioxide (NO2) are increasing"
+      }
+    ]
+  },
+  {
+    "query": "What does the leaf area index say about crop growth in Deoghar?",
+    "evidence": [
+      {
+        "report": "Deoghar.txt",
+        "section": "Summary",
+        "quote": "area of leaves per unit of ground has reduced"
+      }
+    ]
+  },
+  {
+    "query": "What is the recent temperature trend in Giridih?",
+    "evidence": [
+      {
+        "report": "Giridih.txt",
+        "section": "Summary for Giridih, Jharkhand",
+        "quote": "indicating a cooling trend"
+      }
+    ]
+  },
+  {
+    "query": "How is the air quality changing in Giridih?",
+    "evidence": [
+      {
+        "report": "Giridih.txt",
+        "section": "Summary for Giridih, Jharkhand",
+        "quote": "an increasing trend (Slope Score: 0.6633977511366286)"
+      }
+    ]
+  },
+  {
+    "query": "What does the nitrogen dioxide level suggest for Giridih?",
+    "evidence": [
+      {
+        "report": "Giridih.txt",
+        "section": "Summary for Giridih, Jharkhand",
+        "quote": "levels are increasing moderately"
+      }
+    ]
+  },
+  {
+    "query": "What does the leaf area index say about crop growth in Giridih?",
+    "evidence": [
+      {
+        "report": "Giridih.txt",
+        "section": "Summary for Giridih, Jharkhand",
+        "quote": "possible stress on plant growth"
+      }
+    ]
+  },
+  {
+    "query": "How is the soil moisture condition in Giridih?",
+    "evidence": [
+      {
+        "report": "Giridih.txt",
+        "section": "Summary for Giridih, Jharkhand",
+        "quote": "Soil moisture levels are moderate"
+      }
+    ]
+  }
+]
