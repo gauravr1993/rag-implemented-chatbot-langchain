@@ -162,7 +162,11 @@ addition. Keep these two state locations together when backing up the index.
 Local Qdrant permits one process to own the storage directory at a time.
 Stop the serving process before running a separate ingestion or evaluation job.
 
-Run `make eval` to ingest and execute the pytest retrieval benchmark. It uses
+Run `make ingest` before first startup and after changing the reports. Restart the
+API or UI afterward to rebuild its in-memory BM25 index. Serving and evaluation
+open the prepared Qdrant index without synchronizing the source directory.
+
+Run `make eval` to execute the pytest retrieval benchmark against the current index. It uses
 the existing report-and-quote evidence labels, skips unanswerable cases for
 ranking metrics, and prints macro Precision@5, Recall@5 and MRR@5.
 
@@ -180,7 +184,7 @@ streamlit run chat.py
 
 ```bash
 docker build -t agribot .
-docker run -p 8000:8000 --env-file .env agribot
+docker run -p 8000:8000 --env-file .env -v "$PWD/qdrant_data:/app/qdrant_data" agribot
 ```
 
 ---
@@ -231,3 +235,43 @@ District-level agricultural data for 24 Jharkhand districts sourced from [DICRA 
 ## License
 
 MIT
+
+### Trace a single answer
+
+Run this command from the project root. It writes one local JSON trace with hybrid candidate
+ranks, chunk metadata, final reranker ranks, numbered generator passages, the answer and
+elapsed milliseconds for retrieval, reranking and generation. Match an answer citation
+such as `[Source 2]` to source ID 2 and final rank 2.
+
+```sh
+python main.py "What is the temperature trend in Dhanbad?" --trace eval_scripts/results/dhanbad_trace.json
+```
+
+### Supabase evaluation history
+
+Run `sql/evaluation_audit.sql` once in the Supabase SQL Editor after creating the ingestion
+audit tables. It uses the existing ingestion tables' role grants for upserts. If those
+tables use custom RLS policies with a publishable key, add equivalent policies to the
+evaluation tables or use the audit service-role credential on the backend.
+
+The retrieval benchmark, the dense retrieval pytest and the generation evaluation CLI
+save their local reports first. They then upsert one row per report in `evaluation_runs`
+and one row per attempted question in `evaluation_events`. JSONB metrics preserve
+per-mode retrieval scores and generation judge scores, including nulls and coverage
+counts. Unattempted questions are counted in the generation summary. Full passages
+and answers stay in the local reports. Each resumed report is a separate snapshot.
+
+Pending uploads retry after the next successful upload in the same results directory.
+To backfill a saved report or retry a pending upload, pass its original file to
+`python -m src.evaluation_audit`. Repeating an upload with the same filename updates
+the same run and case IDs. For example, to store the completed 67-question experiment:
+
+```sh
+python -m src.evaluation_audit eval_scripts/results/rag_20261214T051624.269072Z_xekrtnzf.jsonl
+```
+
+```sql
+select recorded_at, report, metrics->>'mean_faithfulness' as faithfulness,
+       metrics->>'mean_answer_correctness' as correctness
+from public.evaluation_runs where kind = 'generation' order by recorded_at desc;
+```

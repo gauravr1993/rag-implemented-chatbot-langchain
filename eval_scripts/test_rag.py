@@ -9,7 +9,7 @@ from collections import Counter
 from pathlib import Path
 from statistics import mean
 
-from evals.generation import grade_answer
+from evals.generation import grade_answer, verify_grade
 from src.pipeline import run_pipeline
 
 
@@ -77,13 +77,16 @@ def evaluate(ask, cases, report=None, *, k=5, scorer=None, judge=None, previous=
     valid_count = 0
     failures = 0
     judge_failures = 0
-    abstentions = 0
+    abstentions = reported = 0
     generation_scores = {name: [] for name in ("faithfulness", "answer_relevance", "answer_correctness")}
     pending = []
     records = previous or {}
     for dataset, row in cases:
         cached = records.get((dataset, row["query"], row["ground_truth"]))
         if cached and cached.get("k") == k and (judge is None or "generation" in cached):
+            if judge is not None and "sources" in cached:
+                cached = dict(cached, generation=verify_grade(
+                    cached["generation"], cached["sources"], cached["answer"]))
             write_result(cached, report)
             scores.append(cached["token_f1"])
             precision_scores.append(cached["precision_at_k"])
@@ -91,6 +94,7 @@ def evaluate(ask, cases, report=None, *, k=5, scorer=None, judge=None, previous=
             reference_hits.append(cached["reference_recall_at_k"])
             valid_count += cached["citations_valid"]
             if judge is not None:
+                reported += cached["generation"].get("judge_abstained", cached["generation"].get("abstained", False))
                 abstentions += bool(cached["generation"].get("abstained"))
                 for metric, values in generation_scores.items():
                     value = cached["generation"][metric]
@@ -138,6 +142,7 @@ def evaluate(ask, cases, report=None, *, k=5, scorer=None, judge=None, previous=
                 try:
                     grades = grade_answer(judge, row["query"], answer, row["ground_truth"], result["sources"])
                     record["generation"] = grades
+                    reported += grades["judge_abstained"]
                     abstentions += grades["abstained"]
                     for metric, values in generation_scores.items():
                         if grades[metric] is not None:
@@ -152,7 +157,7 @@ def evaluate(ask, cases, report=None, *, k=5, scorer=None, judge=None, previous=
     generation_summary = {}
     if judge is not None:
         generation_summary = dict(judge_model=judge.model_name, judge_failures=judge_failures,
-                                  judge_reported_abstentions=abstentions)
+                                  judge_reported_abstentions=reported, abstentions=abstentions)
         for metric, values in generation_scores.items():
             generation_summary[f"mean_{metric}"] = mean(values) if values else None
             generation_summary[f"{metric}_count"] = len(values)
@@ -195,7 +200,11 @@ def main():
     with NamedTemporaryFile(mode="w", encoding="utf-8", dir=directory,
                             prefix=f"rag_{timestamp}_", suffix=".jsonl", delete=False) as report:
         print(f"Evaluation report: {report.name}", file=sys.stderr)
-        return int(bool(evaluate(ask, cases, report, k=args.k, judge=judge, previous=previous)))
+        status = int(bool(evaluate(ask, cases, report, k=args.k, judge=judge, previous=previous)))
+
+    from src.evaluation_audit import publish
+    publish(report.name)
+    return status
 
 
 if __name__ == "__main__":

@@ -73,7 +73,7 @@ def grade_answer(model, question, answer, reference, sources):
         answer_relevance=grade.relevance / 2, answer_correctness=grade.correctness / 2,
         claims=[claim.model_dump() for claim in grade.claims], abstained=grade.abstained,
         relevance_reason=grade.relevance_reason, correctness_reason=grade.correctness_reason
-    ), sources)
+    ), sources, answer)
 
 
 def normalize(text):
@@ -83,16 +83,34 @@ def normalize(text):
 
 
 def quote_match(quote, passage):
+    # A judge may copy the district/section header and skip intervening bullets.
+    # Require the same header and a contiguous, independently matching body.
+    header = r"^(District:[^\n]+\nSection:[^\n]+)\n+"
+    q, p = re.match(header, quote), re.match(header, passage)
+    if q and p and normalize(q[1]) == normalize(p[1]):
+        quote, passage = quote[q.end():], passage[p.end():]
+    return _match_span(quote, passage)
+
+
+def _match_span(quote, passage):
     quote, passage = normalize(quote), normalize(passage)
     if not quote:
         return "missing_quote"
+    # Treat a final full stop as editorial punctuation, preserving decimal boundaries.
+    terminal = quote.endswith(".") and not quote.endswith("..")
+    if terminal:
+        quote = quote[:-1].rstrip()
+        if not quote:
+            return "missing_quote"
     parts = re.split(r"\s*(?:\.{3}|…)\s*", quote)
     if any(len(part.split()) < 2 for part in parts) and len(parts) > 1:
         return "review"
     # Only bridge short omissions within a sentence. Never skip numbers or polarity.
-    pattern = r"(?<![\w+−-])" + r"([a-zA-Z ,]{1,60}?)".join(map(re.escape, parts))
+    pattern = r"(?<![\w+−-])(?<!\d[.,])" + r"([a-zA-Z ,]{1,60}?)".join(map(re.escape, parts))
     if quote[-1].isalnum():
         pattern += r"(?!\w|[.,]\d)"
+    if terminal:
+        pattern += r"(?=$|[.,;:!?])"
     match = re.search(pattern, passage)
     if not match:
         return "unverified"
@@ -106,7 +124,33 @@ def quote_match(quote, passage):
     return "shortened"
 
 
-def verify_grade(grade, sources):
+def refusal_kind(answer):
+    """Conservative fallback for missing-context answers misread as factual claims."""
+    text = normalize(answer).lower()
+    text = re.sub(r"\s*sources:\s*(?:\[source \d+\][, ]*)+(?:\(no [\w -]+ data present\)\.?)?$", "", text)
+    opening = (r"(?:the )?(?:available |supplied |provided )?(?:documents|sources|passages|context)"
+               r"(?: for [\w -]+)? (?:do|does) not (?:contain|provide) (?:any )?(?:specific )?"
+               r"(?:information|data|details) (?:about|on|regarding) ")
+    if not re.match(opening, text):
+        return None
+    # Keep mixed answers in scoring. Only allow a topic and an optional refusal.
+    text = re.sub(r"\([^()]*\)", lambda m: m[0].replace(",", " "), text.replace("e.g.,", "eg"))
+    if re.search(r"\b(?:but|however|although|yet|shows?|indicates?|is|was|are|has|suggests?)\b|\d",
+                 text.split(". therefore")[0]):
+        return "review"
+    if re.fullmatch(opening + r"[\w ’'()/-]+\.?(?: therefore, (?:i cannot provide|"
+                    r"the current sources do not provide enough data to answer|"
+                    r"[\w -]+ cannot be provided)[\w ’'/-]*\.?)?", text):
+        return "pure"
+    return "review"
+
+
+def verify_grade(grade, sources, answer=""):
+    reported = grade.get("judge_abstained", grade.get("abstained", False))
+    kind = refusal_kind(answer)
+    grade = dict(grade, judge_abstained=reported, abstained=reported or kind == "pure",
+                 abstention_review=kind == "review")
+
     passages = {source["source_id"]: source["content"] for source in sources}
     claims = []
     for claim in grade["claims"]:
@@ -118,6 +162,6 @@ def verify_grade(grade, sources):
         else:
             status = quote_match(claim["quote"], passages[source_id])
         claims.append(dict(claim, verification=status, supported=status in {"verified", "shortened"}))
-    if claims and grade.get("abstained"):
+    if claims and reported:
         raise ValueError("Pure abstention cannot include factual claims")
-    return dict(grade, claims=claims, faithfulness=mean(c["supported"] for c in claims) if claims else None)
+    return dict(grade, claims=claims, faithfulness=mean(c["supported"] for c in claims) if claims and not grade["abstained"] else None)

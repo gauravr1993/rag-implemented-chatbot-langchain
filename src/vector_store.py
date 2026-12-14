@@ -68,4 +68,16 @@ class DenseRetriever(BaseRetriever):
 
 
 def load_vector_store():
-    return Store(ROOT / "qdrant_data")
+    """Open the prepared index for serving or evaluation."""
+    path = ROOT / "qdrant_data"
+    message = "No indexed reports found. Add reports and run make ingest first."
+    if not path.is_dir():
+        raise RuntimeError(message)
+    store = Store(path)
+    try:
+        if not store.client.collection_exists(COLLECTION) or not store.client.count(COLLECTION).count:
+            raise RuntimeError(message)
+    except Exception:
+        store.close()
+        raise
+    return store

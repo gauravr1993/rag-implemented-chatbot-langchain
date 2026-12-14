@@ -57,3 +57,29 @@ def test_quote_calibration():
     assert quote_match("0.42", "-0.42") == "unverified"
     assert quote_match("0.42", "0.421") == "unverified"
     assert verify_grade({"claims": [], "abstained": True}, [])["faithfulness"] is None
+
+
+def test_missing_context_and_mixed_answers():
+    from evals.generation import verify_grade
+
+    grade = dict(abstained=False, claims=[dict(source_id=None, quote="", claim="No evidence")])
+    refusal = "The available documents do not contain any information about rainfall."
+    result = verify_grade(grade, [], refusal)
+    assert result["abstained"] and not result["judge_abstained"]
+    assert result["faithfulness"] is None
+    assert verify_grade(result, [], refusal) == result
+    mixed = verify_grade(grade, [], refusal + " Rainfall rose.")
+    assert mixed["abstention_review"] and mixed["faithfulness"] == 0
+
+
+def test_quote_boundaries_and_metadata():
+    from evals.generation import quote_match
+
+    header = "District: Gumla\nSection: Summary\n"
+    passage = header + "Temperature fell.\nLAI declined -0.5653, affecting growth."
+    assert quote_match(header + "LAI declined -0.5653.", passage) == "verified"
+    assert quote_match("LAI declined -0.56.", passage) == "unverified"
+    assert quote_match("5653.", passage) == "unverified"
+    assert quote_match("0.5653.", passage) == "unverified"
+    assert quote_match("LAI declined.", "LAI declined only slightly") == "unverified"
+    assert quote_match(header.replace("Gumla", "Chatra") + "LAI declined -0.5653.", passage) == "unverified"

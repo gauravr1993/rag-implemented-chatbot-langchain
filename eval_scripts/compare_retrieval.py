@@ -91,12 +91,14 @@ def main():
     directory = ROOT / "results"
     directory.mkdir(exist_ok=True)
     path = directory / f"retrieval_{datetime.now(timezone.utc):%Y%m%dT%H%M%S%fZ}.json"
-    path.write_text(json.dumps(dict(dataset=args.dataset.name, dense_mode=args.dense_mode, summary=summary, queries=runs), indent=2))
+    path.write_text(json.dumps(dict(k=K, dataset=args.dataset.name, dense_mode=args.dense_mode, summary=summary, queries=runs), indent=2))
     print("Mode                 Hit@5    Precision@1    Precision@5    Recall@5    MRR@5    p95 ms")
     for row in summary:
         print(f"{row['mode']:20} {row['hit_at_5']:.3f}    {row['precision_at_1']:11.3f}    {row['precision_at_5']:11.3f}    "
               f"{row['recall_at_5']:8.3f}    {row['mrr_at_5']:.3f}    {row['p95_ms']:.1f}")
     print(path)
+    from src.evaluation_audit import publish
+    publish(path)
 
 
 if __name__ == "__main__":

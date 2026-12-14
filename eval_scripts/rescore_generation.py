@@ -20,11 +20,13 @@ def rescore(path):
     for row in graded:
         grade = row["generation"]
         row["previous_faithfulness"] = grade["faithfulness"]
-        row["generation"] = verify_grade(grade, row["sources"])
+        row["generation"] = verify_grade(grade, row["sources"], row["answer"])
         score = row["generation"]["faithfulness"]
         if score is not None:
             scores.append(score)
-    summary.update(rescored_from=path.name, faithfulness_count=len(scores),
+    summary.update(abstentions=sum(row["generation"]["abstained"] for row in graded),
+                   judge_reported_abstentions=sum(row["generation"]["judge_abstained"] for row in graded),
+                   rescored_from=path.name, faithfulness_count=len(scores),
                    mean_faithfulness=mean(scores) if scores else None)
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
     output = path.with_name(f"rescored_{timestamp}.jsonl")
