@@ -1,0 +1,64 @@
+name: Agribot CI and delivery
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build application image
+        run: docker build -t agribot:ci .
+      - name: Run tests and evaluation gates
+        run: |
+          docker run --name agribot-tests -e OMP_NUM_THREADS=2 agribot:ci make ci
+      - name: Collect test report
+        if: always()
+        run: docker cp agribot-tests:/app/ci-results.xml ci-results.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: ci-results.xml
+          retention-days: 14
+      - name: Save tested release image
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        run: docker save agribot:ci | gzip > agribot.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: release-image
+          path: agribot.tar.gz
+          retention-days: 1
+          compression-level: 0
+
+  publish:
+    needs: regression
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-image
+      - name: Publish tested image to GitHub Container Registry
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          docker load -i agribot.tar.gz
+          image="ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_REF_NAME"
+          docker tag agribot:ci "$image"
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$image"

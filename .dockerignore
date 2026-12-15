@@ -4,3 +4,14 @@ __pycache__/
 .env
 venv/
 vectorstore/
+.git/
+.github/
+.env.*
+myenv/
+qdrant_data/
+manifest.db*
+data/
+eval_scripts/results/
+feedback.csv
+*.log
+ci-results.xml

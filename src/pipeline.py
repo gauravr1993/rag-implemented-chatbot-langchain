@@ -15,6 +15,7 @@ def run_pipeline() -> Callable[[str], dict]:
 
     store = load_vector_store()
     try:
+        store.encoder.encode("Warm up the query encoder")
         retriever = build_hybrid_retriever(store)
         reranker = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
         generation_chain = build_generation_chain()

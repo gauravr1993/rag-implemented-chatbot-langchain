@@ -40,3 +40,26 @@ def test_langsmith_stage_hierarchy():
     runs = {call.kwargs["name"]: call.kwargs for call in client.create_run.call_args_list}
     for name in ("Hybrid retrieval", "Rerank candidates", "Generate grounded answer"):
         assert runs[name]["parent_run_id"] == runs["Agribot query"]["id"]
+
+
+def test_dense_trace_stages():
+    import numpy as np
+    from langsmith import Client
+    from src.vector_store import DenseRetriever, Store
+
+    store = Mock(spec=Store)
+    store.encoder.encode.return_value = np.array([1., 0.])
+    store.client = Mock()
+    store.client.query_points.return_value.points = [
+        Mock(vector=[1., 0.], payload={"text": "Cooling"})
+    ]
+    for use_mmr in (True, False):
+        client = Mock(spec=Client)
+        client.tracing_queue = None
+        with tracing_context(enabled=True, client=client):
+            docs = DenseRetriever(store=store, use_mmr=use_mmr).invoke("Temperature?")
+        assert docs[0].page_content == "Cooling"
+        runs = {call.kwargs["name"]: call.kwargs for call in client.create_run.call_args_list}
+        assert ("MMR selection" in runs) == use_mmr
+        for name in ["Query embedding", "Qdrant search"] + (["MMR selection"] if use_mmr else []):
+            assert runs[name]["parent_run_id"] == runs["DenseRetriever"]["id"]

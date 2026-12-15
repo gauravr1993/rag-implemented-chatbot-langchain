@@ -1,0 +1,14 @@
+{
+  "Bokaro.txt": "Land surface temperature (LST) score -0.911. Leaf area index (LAI) DPPD -0.623 suggests a reduction in green leaf density.",
+  "Chatra.txt": "Vegetation water content declined with NDWI -0.5577. NDVI reached 0.4821. Negative LAI suggests a reduction in green leaf density.",
+  "Deoghar.txt": "Land surface temperature score -0.922. Particulate matter and nitrogen dioxide are rising according to their slope scores.",
+  "Dhanbad.txt": "Recent land surface temperature follows a cooling trend. Soil moisture is around average. Falling LAI indicates reduced vegetation density.",
+  "Dumka.txt": "Positive NDVI indicates healthy vegetation cover.",
+  "Garhwa.txt": "The leaf area index (LAI) score is -0.5428098259674023.",
+  "Giridih.txt": "Average soil moisture is 0.3583353315105779. The NDVI vegetation index is 0.7524826395288574.",
+  "Godda.txt": "Water availability is stable, with a water index change of 0.0066.",
+  "Gumla.txt": "The leaf area index and vegetation health declined during the dry season.",
+  "Ranchi.txt": "Land surface temperature increased while rainfall decreased.",
+  "Pakur.txt": "Air quality and nitrogen dioxide levels require monitoring.",
+  "Simdega.txt": "Water availability and soil moisture improved after rainfall."
+}

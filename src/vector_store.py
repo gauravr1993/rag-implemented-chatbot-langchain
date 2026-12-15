@@ -1,3 +1,4 @@
+from contextlib import contextmanager
 from functools import cached_property
 from pathlib import Path
 from weakref import finalize
@@ -49,21 +50,41 @@ def as_document(point):
     return Document(page_content=payload.pop("text"), metadata=payload)
 
 
+@contextmanager
+def retrieval_stage(manager, name, **inputs):
+    """Report timings under the retriever without sending raw vectors."""
+    span = manager.get_child().on_chain_start(None, inputs, name=name)
+    outputs = {}
+    try:
+        yield outputs
+    except Exception as exc:
+        span.on_chain_error(exc)
+        raise
+    else:
+        span.on_chain_end(outputs)
+
+
 class DenseRetriever(BaseRetriever):
     store: Store
     use_mmr: bool = True
     fetch_limit: int = 20
 
     def _get_relevant_documents(self, query, *, run_manager):
-        vector = self.store.encoder.encode(query)
-        points = self.store.client.query_points(
-            COLLECTION, query=vector.tolist(), limit=self.fetch_limit, with_vectors=self.use_mmr
-        ).points
+        with retrieval_stage(run_manager, "Query embedding", model=EMBEDDING_MODEL) as output:
+            vector = self.store.encoder.encode(query)
+            output["dimensions"] = len(vector)
+        with retrieval_stage(run_manager, "Qdrant search", limit=self.fetch_limit) as output:
+            points = self.store.client.query_points(
+                COLLECTION, query=vector.tolist(), limit=self.fetch_limit, with_vectors=self.use_mmr
+            ).points
+            output["candidates"] = len(points)
         if not self.use_mmr:
             return [as_document(point) for point in points[:10]]
-        order = maximal_marginal_relevance(
-            np.asarray(vector), [point.vector for point in points], lambda_mult=0.7, k=10
-        )
+        with retrieval_stage(run_manager, "MMR selection", k=10, lambda_mult=0.7) as output:
+            order = maximal_marginal_relevance(
+                np.asarray(vector), [point.vector for point in points], lambda_mult=0.7, k=10
+            )
+            output["selected_ranks"] = [int(i) + 1 for i in order]
         return [as_document(points[i]) for i in order]
 
 

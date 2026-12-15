@@ -2,7 +2,7 @@ import os
 
 from dotenv import load_dotenv
 from langchain_community.retrievers import BM25Retriever
-from langchain_groq import ChatGroq
+from src.reliability import ReliableChatGroq
 
 from src.vector_store import DenseRetriever
 
@@ -15,7 +15,9 @@ load_dotenv()
 
 
 def get_llm():
-    return ChatGroq(
+    return ReliableChatGroq(
+        timeout=15.0,
+        max_retries=0,
         model="openai/gpt-oss-120b",
         temperature=0.1,
         api_key=os.getenv("GROQ_API_KEY")

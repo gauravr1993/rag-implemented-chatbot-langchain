@@ -209,6 +209,21 @@ curl -X POST "http://localhost:8000/chat/" \
 
 ---
 
+### Provider failures
+
+The synchronous Groq client uses a 15-second network timeout per operation. It
+tries each model call up to three times, including the original attempt. Connection
+errors, timeouts and HTTP 408, 429, 500, 502, 503 and 504 qualify for retries.
+The first retry waits 0.25–0.5 seconds and the second waits 0.5–1 second.
+A longer Retry-After takes precedence up to five seconds. Longer waits and
+recognized daily quota errors return immediately. Total request time can exceed
+15 seconds. The judge has a separate retry for invalid structured output.
+
+The chat API returns JSON with a `detail` message. HTTP 429 indicates provider
+throttling, 504 a timeout, 503 temporary unavailability, 502 another upstream
+failure and 500 an internal error. Check Retry-After when present. Invalid input
+returns 422. Run `python -m pytest tests/test_reliability.py -q` for offline checks.
+
 ## Evaluation
 
 Run the dense retrieval benchmark with `make eval`. Compare BM25, Qdrant,
@@ -296,3 +311,31 @@ select recorded_at, report, metrics->>'mean_faithfulness' as faithfulness,
        metrics->>'mean_answer_correctness' as correctness
 from public.evaluation_runs where kind = 'generation' order by recorded_at desc;
 ```
+
+### Continuous integration and delivery
+
+Run `make ci` with Python 3.12. The first run downloads the embedding and
+cross-encoder models. The suite uses temporary Qdrant and SQLite storage,
+mocked provider calls and disabled remote tracing. It requires no API keys.
+
+The hybrid retrieval check uses 12 synthetic reports and the 15 labeled
+questions from the small benchmark. These scores describe the CI fixture only.
+
+| Metric | Initial local result | Minimum |
+|---|---:|---:|
+| Precision@5 | 0.253 | 0.23 |
+| Recall@5 | 1.000 | 0.95 |
+| MRR@5 | 1.000 | 0.90 |
+
+The check fails if any score falls below its minimum or the labeled question
+count changes. Review evidence and rankings before revising these limits.
+Generation checks exercise prompt assembly, citation validation, abstentions,
+judge parsing and evidence matching with fixed inputs. Use the full local
+evaluation with `--judge` to measure generated answer quality on the real corpus.
+
+GitHub Actions builds the Docker image and runs the suite inside it on pull
+requests, pushes to main, manual runs and version tags. Download the test-results
+artifact for the JUnit report. Pushing a version tag such as `v1.0.0` after
+enabling GitHub Packages write access publishes the tested image to
+`ghcr.io/<owner>/<repository>:v1.0.0`. The release job requires a passing
+regression job. Provide the prepared index and credentials at runtime.

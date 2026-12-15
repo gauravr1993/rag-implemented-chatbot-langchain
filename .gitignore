@@ -179,3 +179,4 @@ data/
 /qdrant_data/
 /manifest.db*
 eval_scripts/results/
+/ci-results.xml

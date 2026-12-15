@@ -11,6 +11,7 @@ from statistics import mean
 
 from evals.generation import grade_answer, verify_grade
 from src.pipeline import run_pipeline
+from src.reliability import daily_quota_error
 
 
 def load_cases(paths):
@@ -53,10 +54,6 @@ def semantic_scorer():
         return (vectors[1:] @ vectors[0]).tolist()
 
     return score
-
-
-def daily_quota_error(exc):
-    return getattr(exc, "status_code", None) == 429 and "tokens per day" in str(exc).lower()
 
 
 def resume_records(path):
