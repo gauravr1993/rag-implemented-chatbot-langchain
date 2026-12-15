@@ -236,11 +236,32 @@ District-level agricultural data for 24 Jharkhand districts sourced from [DICRA 
 
 MIT
 
+### Optional LangSmith tracing
+
+Set these values in the project .env file and restart the process.
+
+```dotenv
+LANGSMITH_TRACING=true
+LANGSMITH_API_KEY=your_private_key
+LANGSMITH_PROJECT=agribot
+```
+
+Tracing sends questions, retrieved report text, prompts and answers to LangSmith.
+Enable it only for data you can share. Set LANGSMITH_TRACING=false and restart
+to disable it. The setting also applies to LangChain calls in evaluation scripts.
+
+Open the agribot project and select an **Agribot query** run. Compare the ordered
+outputs of **Hybrid retrieval** and **Rerank candidates**. Open **Generate grounded
+answer** and its chat model child to inspect the prompt, response and provider
+token usage. Each stage records its own duration and exceptions. Pipeline timing
+excludes model initialization and HTTP transport.
+
 ### Trace a single answer
 
 Run this command from the project root. It writes one local JSON trace with hybrid candidate
 ranks, chunk metadata, final reranker ranks, numbered generator passages, the answer and
-elapsed milliseconds for retrieval, reranking and generation. Match an answer citation
+elapsed milliseconds for retrieval, reranking, generation and the full query.
+The token_usage field groups provider counts by model and is empty when usage is unavailable. Match an answer citation
 such as `[Source 2]` to source ID 2 and final rank 2.
 
 ```sh

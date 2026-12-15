@@ -1,6 +1,8 @@
 from collections.abc import Callable
 from time import perf_counter
 
+from langchain_core.callbacks import get_usage_metadata_callback
+from langsmith import traceable
 
 
 def run_pipeline() -> Callable[[str], dict]:
@@ -20,25 +22,37 @@ def run_pipeline() -> Callable[[str], dict]:
         store.close()
         raise
 
+    return build_query(retriever, reranker, generation_chain, generate_answer, rerank_documents)
+
+
+def build_query(retriever, reranker, generation_chain, generate_answer, rerank_documents):
+    """Keep model objects outside the traced inputs."""
+    @traceable(name="Rerank candidates")
+    def rerank(query, candidates):
+        return rerank_documents(reranker, candidates, query, top_k=5) if candidates else []
+
+    @traceable(name="Generate grounded answer")
+    def generate(query, passages):
+        return generate_answer(query, passages, generation_chain)
+
+    @traceable(name="Agribot query")
     def rag_pipeline(query: str, *, trace=False) -> dict:
         start = perf_counter()
-        retrieved_docs = retriever.invoke(query)
+        retrieved_docs = retriever.invoke(query, config={"run_name": "Hybrid retrieval"})
         retrieved = perf_counter()
-        reranked_docs = (
-            rerank_documents(reranker, retrieved_docs, query, top_k=5)
-            if retrieved_docs
-            else []
-        )
+        reranked_docs = rerank(query, retrieved_docs)
         reranked = perf_counter()
-        result = generate_answer(query, reranked_docs, generation_chain)
+        with get_usage_metadata_callback() as usage:
+            result = generate(query, reranked_docs)
         if trace:
             finished = perf_counter()
             ranks = {id(doc): rank for rank, doc in enumerate(reranked_docs, 1)}
             result["trace"] = dict(query=query, answer=result["answer"], sources=result["sources"],
+                token_usage=usage.usage_metadata,
                 candidates=[dict(hybrid_rank=i, final_rank=ranks.get(id(doc)),
                                  metadata=doc.metadata, content=doc.page_content)
                             for i, doc in enumerate(retrieved_docs, 1)],
-                elapsed_ms=dict(retrieval=(retrieved-start)*1000, reranking=(reranked-retrieved)*1000,
+                elapsed_ms=dict(total=(finished-start)*1000, retrieval=(retrieved-start)*1000, reranking=(reranked-retrieved)*1000,
                                 generation=(finished-reranked)*1000))
         return result
 
