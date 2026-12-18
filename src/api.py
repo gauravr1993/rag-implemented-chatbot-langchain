@@ -42,3 +42,10 @@ def chat(request: ChatRequest, app_request: Request):
     except Exception as exc:
         logger.error("Chat pipeline failed: %s", type(exc).__name__)
         raise HTTPException(500, "Unable to process the question.") from exc
+
+
+@router.get("/health")
+def health(request: Request):
+    if not callable(getattr(request.app.state, "rag_pipeline", None)):
+        raise HTTPException(503, "Pipeline unavailable")
+    return {"status": "ready"}

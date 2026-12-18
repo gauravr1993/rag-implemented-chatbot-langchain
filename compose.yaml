@@ -1,0 +1,27 @@
+services:
+  api:
+    build: .
+    image: agribot:local
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      GROQ_API_KEY: ${GROQ_API_KEY:?Set GROQ_API_KEY in .env}
+      LANGSMITH_TRACING: ${LANGSMITH_TRACING:-false}
+      LANGSMITH_API_KEY: ${LANGSMITH_API_KEY:-}
+      LANGSMITH_PROJECT: ${LANGSMITH_PROJECT:-agribot}
+      OMP_NUM_THREADS: "2"
+    volumes:
+      - type: bind
+        source: ./qdrant_data
+        target: /app/qdrant_data
+        bind:
+          create_host_path: false
+      - models:/root/.cache/huggingface
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 5m
+      retries: 3
+volumes:
+  models:

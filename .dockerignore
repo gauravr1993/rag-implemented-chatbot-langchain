@@ -15,3 +15,7 @@ eval_scripts/results/
 feedback.csv
 *.log
 ci-results.xml
+
+*.ipynb
+.idea/
+.pytest_cache/

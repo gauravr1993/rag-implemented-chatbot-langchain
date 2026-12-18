@@ -7,6 +7,12 @@ from src.main import app
 
 
 class ChatEndpointTests(TestCase):
+    def test_health_does_not_call_model(self):
+        pipeline = Mock()
+        with patch("src.main.run_pipeline", return_value=pipeline), TestClient(app) as client:
+            assert client.get("/health").json() == {"status": "ready"}
+            pipeline.assert_not_called()
+
     def test_chat_reuses_pipeline_across_requests(self):
         pipeline = Mock(return_value={
             "answer": "Example answer [Source 1].",
